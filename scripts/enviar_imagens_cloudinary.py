@@ -11,6 +11,8 @@ Uso (na raiz do projeto, com a CLOUDINARY_URL da conta de destino):
     python scripts/enviar_imagens_cloudinary.py              # envia
     python scripts/enviar_imagens_cloudinary.py --conferir   # confere se as URLs públicas respondem
 
+Rode o --conferir só DEPOIS do envio: pedir a URL de um arquivo que ainda não existe faz a CDN guardar o 404.
+
 A CLOUDINARY_URL é lida do ambiente ou do .env (formato cloudinary://<api_key>:<api_secret>@<cloud_name>).
 O segredo nunca é impresso.
 """
@@ -51,7 +53,7 @@ def configurar():
     load_dotenv(RAIZ / ".env")
     if not os.getenv("CLOUDINARY_URL"):
         sys.exit("Defina a CLOUDINARY_URL (no ambiente ou no .env) com a conta de destino.")
-    configuracao = cloudinary.config(secure=True)  # a API também gera URLs https
+    configuracao = cloudinary.config(secure=True, force_version=False)  # igual à API: https e sem /v1/
     if not configuracao.cloud_name:
         sys.exit("A CLOUDINARY_URL é inválida. O formato é cloudinary://<api_key>:<api_secret>@<cloud_name>.")
     return configuracao
@@ -74,6 +76,7 @@ def enviar(nomes, simular):
                 public_id=identificador(nome),
                 resource_type="image",
                 overwrite=True,
+                invalidate=True,  # limpa a CDN: um 404 de uma conferência anterior não fica em cache
                 unique_filename=False,
                 tags="media",
             )

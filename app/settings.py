@@ -138,6 +138,11 @@ else:
         SESSION_COOKIE_SECURE = True
         CSRF_COOKIE_SECURE = True
     CLOUDINARY_URL = os.getenv("CLOUDINARY_URL")
+    # URLs das imagens sem o "/v1/" fixo: a versão inventada pode dar 404 na CDN para arquivos
+    # novos, e o endereço sem versão sempre entrega a imagem atual.
+    import cloudinary
+
+    cloudinary.config(force_version=False, secure=True)
     STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
     STORAGES = {
         "default": {
