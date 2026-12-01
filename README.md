@@ -6,7 +6,7 @@ Projeto final de Desenvolvimento Web 2 (IFC Araquari), feito com Django, Django 
 
 - **Documentação interativa:** `/api/swagger/` (Swagger UI) e `/api/redoc/` (Redoc). O esquema OpenAPI fica em `/api/schema/`.
 - **O que mudou na refatoração:** [docs/ANTES-DEPOIS.md](docs/ANTES-DEPOIS.md).
-- **URLs publicadas:** *a preencher após o deploy* (API: `https://...`, front: `https://...`).
+- **URLs publicadas:** API em [https://api-cooff.class.fabricadesoftware.ifc.edu.br](https://api-cooff.class.fabricadesoftware.ifc.edu.br/api/swagger/) (Swagger em `/api/swagger/`) e front em [https://co-off.class.fabricadesoftware.ifc.edu.br](https://co-off.class.fabricadesoftware.ifc.edu.br/).
 
 ## Sumário
 
@@ -377,9 +377,9 @@ No app do front (Vue), a variável `VITE_API_URL` aponta para a URL da API.
 
 Para gerar uma `SECRET_KEY`: `python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"`.
 
-- API publicada: *a preencher*
-- Front publicado: *a preencher*
-- Usuário de teste: *a preencher*
+- API publicada: <https://api-cooff.class.fabricadesoftware.ifc.edu.br> (documentação em `/api/swagger/`)
+- Front publicado: <https://co-off.class.fabricadesoftware.ifc.edu.br>
+- Usuário de teste (conta comum, sem permissão de escrita no catálogo): `teste@teste` / `teste123`
 
 ## 10. O que mudou
 
