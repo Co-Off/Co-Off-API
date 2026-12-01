@@ -169,3 +169,7 @@ poetry.toml
 # End of https://www.toptal.com/developers/gitignore/api/python
 # Banco local
 db.sqlite3
+
+# Arquivos gerados
+staticfiles/
+media/

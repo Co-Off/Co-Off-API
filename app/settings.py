@@ -3,6 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 # Carrega as variáveis de ambiente do arquivo .env
@@ -16,6 +17,8 @@ MODE = os.getenv("MODE")
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure")
+if MODE == "PRODUCTION" and SECRET_KEY == "django-insecure":
+    raise ImproperlyConfigured("Defina a variável SECRET_KEY: em produção não se usa a chave padrão.")
 DEBUG = os.getenv("DEBUG", "False").lower() in ("1", "true")
 
 
@@ -59,7 +62,8 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-CORS_ALLOW_ALL_ORIGINS = True
+# Origens do front que podem chamar a API (com esquema, separadas por vírgula).
+CORS_ALLOWED_ORIGINS = lista_do_env("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000")
 
 ROOT_URLCONF = "app.urls"
 
@@ -128,6 +132,11 @@ if MODE == "DEVELOPMENT":
     MEDIA_URL = f"http://{MY_IP}:19003/media/"
 else:
     MEDIA_URL = "/media/"
+    # Atrás do proxy do Fabroku/Dokku: o Django precisa saber que a conexão original era HTTPS.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    if MODE == "PRODUCTION":
+        SESSION_COOKIE_SECURE = True
+        CSRF_COOKIE_SECURE = True
     CLOUDINARY_URL = os.getenv("CLOUDINARY_URL")
     STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
     STORAGES = {

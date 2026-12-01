@@ -338,7 +338,44 @@ São 50 testes automatizados: `core/tests/test_compra.py` (regra de negócio, es
 
 ## 9. Deploy no Fabroku
 
-O deploy segue os apêndices A4, A5 e A6 do tutorial: PostgreSQL, Django e Cloudinary. As variáveis de produção são as da tabela da [seção 3](#3-instalação), com `MODE=PRODUCTION`, `DEBUG=False`, `DATABASE_URL` gerada pelo Fabroku e `ALLOWED_HOSTS`/`CSRF_TRUSTED_ORIGINS` com o domínio publicado. Em produção, o catálogo inicial entra com `fabroku run loaddata --django ./dump.json`.
+O deploy segue os apêndices A4, A5 e A6 do tutorial: PostgreSQL, Django e Cloudinary. O repositório já traz o que o Fabroku precisa:
+
+| Arquivo | Para que serve |
+|---|---|
+| `.python-version` | Versão do Python usada no build (3.12). |
+| `Procfile` | `web`: servidor `gunicorn`. `release`: roda `migrate --noinput` a cada deploy. |
+| `requirements.txt` | Dependências instaladas no build (inclui `gunicorn`, `whitenoise`, `psycopg2-binary` e `cloudinary`). |
+| `dump.json` | Catálogo inicial (categorias, ingredientes, produtos e imagens). |
+
+Passo a passo:
+
+```bash
+npm i -g fabroku
+fabroku login
+fabroku whoami
+fabroku verify --fix      # confere Procfile, requirements e demais arquivos
+fabroku deploy            # o release roda as migrations
+fabroku run loaddata --django ./dump.json
+```
+
+Depois, crie o superusuário do Admin (veja o apêndice A4 do tutorial para o comando exato do `fabroku run`).
+
+**Variáveis do app backend** (painel do Fabroku):
+
+| Variável | Valor em produção |
+|---|---|
+| `MODE` | `PRODUCTION` (usa o Cloudinary para as imagens e ativa cookies seguros) |
+| `DEBUG` | `False` |
+| `SECRET_KEY` | Chave nova e longa. Com `MODE=PRODUCTION`, a API **não sobe** sem ela. |
+| `DATABASE_URL` | Gerada pelo Fabroku ao vincular o app PostgreSQL. |
+| `CLOUDINARY_URL` | `cloudinary://<api_key>:<api_secret>@<cloud_name>` |
+| `ALLOWED_HOSTS` | Domínio da API, sem `https://` (ex.: `minha-api.exemplo.com`). |
+| `CSRF_TRUSTED_ORIGINS` | Domínio da API **com** `https://`. |
+| `CORS_ALLOWED_ORIGINS` | Domínio do front **com** `https://`. Só essas origens podem chamar a API pelo navegador. |
+
+No app do front (Vue), a variável `VITE_API_URL` aponta para a URL da API.
+
+Para gerar uma `SECRET_KEY`: `python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"`.
 
 - API publicada: *a preencher*
 - Front publicado: *a preencher*
