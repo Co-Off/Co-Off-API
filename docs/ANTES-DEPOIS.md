@@ -1,0 +1,29 @@
+# Co-Off API — Comparativo ANTES × DEPOIS
+
+Linha de base: tag `v1-antes`. Qualquer comparação pode ser feita com `git diff v1-antes..main`.
+
+A coluna **Depois** é preenchida ao final de cada task, com o hash do commit e um exemplo de requisição/resposta.
+
+| Requisito (Parte 8) | Antes (v1-antes) | Depois | Commit | Como demonstrar |
+|---|---|---|---|---|
+| Autenticação | `core/authentication.py` com `TokenAuthentication` próprio: `Authorization: Token email:senha` em toda requisição (a senha trafega a cada chamada) | | | |
+| Login antigo | `User.passage_id` obrigatório e único; os fronts usam `@passageidentity/*` (serviço descontinuado) | | | |
+| SimpleJWT | Instalado, mas `/token/` está fora do prefixo `/api/`, não está em `DEFAULT_AUTHENTICATION_CLASSES` e não há `verify` nem `registro` | | | |
+| Segredos | `settings.py` usa como padrão uma URL do Postgres com senha, que fica exposta no Git | | | |
+| Repositório | `db.sqlite3` e `dump.json` (com usuário e sessão) versionados | | | |
+| Configuração | `DEBUG = os.getenv("DEBUG", "False")` é string e sempre conta como verdadeiro; `print(DATABASES)` no settings | | | |
+| Metadados | `pyproject.toml` fala em "livraria" e traz o nome do professor; Swagger com título `<PROJETO> API` | | | |
+| Rotas | `produto` e `ingrediente` no singular, `categorias` e `compras` no plural, `users` em inglês | | | |
+| Migrations | 23 migrations com idas e voltas (`bebida`, `comida`, `isbn`...) | | | |
+| `POST /api/compras/` | Responde **500** (`NOT NULL constraint failed: usuario_id`): usuário e itens são somente leitura no serializer | | | |
+| `PUT /api/compras/{id}/` | Não atualiza os itens (falta `update()` aninhado) | | | |
+| `POST /api/compras/{id}/finalizar/` | Usa `produto.titulo` (campo inexistente) e faz `return` dentro do `atomic()`: 500 quando falta estoque e sem rollback | | | |
+| `GET /api/compras/relatorio_vendas_mes/` | Responde **500**: `timezone` não importado; usa `compra.total` e `compra.data`, que não existem | | | |
+| Produto | `capa_attachment_key` com `source="imagem_do_produto"`, mas o campo é `imagemDoProduto`; `ProdutoDetailSerializer` com o `Meta` fora da classe (upload de imagem quebra) | | | |
+| Usuário | `UserSerializer` com `fields="__all__"` devolve o hash da senha | | | |
+| Consultas | Só `DjangoFilterBackend`, sem campos; `?search` e `?ordering` são ignorados; paginação padrão com `PAGE_SIZE=100` | | | |
+| Permissões | Tudo `IsAuthenticated`, inclusive listar produtos (não há endpoint público) | | | |
+| Validação | Sem validações de cadastro (nome, preço, quantidade); categoria/ingrediente em uso podem ser apagados | | | |
+| Documentação | `README.md` vazio | | | |
+| Front | Dois repositórios (`Co-Off-Vue` e `Co-Off-ADM-Vue`), URL da API fixa, login pelo Passage | | | |
+| Deploy | `build.sh` para o Render e restos do Dokku antigo | | | |
