@@ -1,15 +1,34 @@
-from core.models import Compra
+from decimal import Decimal
+
 from django.db import transaction
+from django.db.models import DecimalField, ExpressionWrapper, F, Sum
+from django.utils import timezone
 from rest_framework import status
-from rest_framework.response import Response
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
+
+from core.models import Compra, ItensCompra, Produto
 from core.serializers import (
     CompraSerializer,
     CriarEditarCompraSerializer,
     ListarCompraSerializer,
 )
+
+
+class EstoqueInsuficiente(Exception):
+    """Interrompe a finalização: ao sair do atomic, a transação sofre rollback."""
+
+    def __init__(self, produto, disponivel, solicitado):
+        super().__init__(produto.nome)
+        self.dados = {
+            "detail": "Estoque insuficiente",
+            "produto": produto.nome,
+            "disponivel": disponivel,
+            "solicitado": solicitado,
+        }
 
 
 class CompraViewSet(ModelViewSet):
@@ -36,45 +55,77 @@ class CompraViewSet(ModelViewSet):
             return CriarEditarCompraSerializer
         return CompraSerializer
 
+    @staticmethod
+    def _exige_carrinho(compra):
+        if compra.status != Compra.StatusCompra.CARRINHO:
+            raise ValidationError({"detail": "Só é possível alterar ou excluir uma compra que ainda está no carrinho."})
+
+    def perform_update(self, serializer):
+        self._exige_carrinho(serializer.instance)
+        super().perform_update(serializer)
+
+    def perform_destroy(self, instance):
+        self._exige_carrinho(instance)
+        super().perform_destroy(instance)
+
     @action(detail=True, methods=["post"])
     def finalizar(self, request, pk=None):
-        compra = self.get_object()
-        if compra.status != Compra.StatusCompra.CARRINHO:
-            return Response(
-                status=status.HTTP_400_BAD_REQUEST,
-                data={"status": "Compra já finalizada"},
-            )
-        with transaction.atomic():
-            for item in compra.itens.all():
-                if item.quantidade > item.produto.quantidade:
-                    return Response(
-                        status=status.HTTP_400_BAD_REQUEST,
-                        data={
-                            "status": "Quantidade insuficiente",
-                            "produto": item.produto.titulo,
-                            "quantidade_disponivel": item.produto.quantidade,
-                        },
-                    )
+        """Finaliza a compra: confere o estoque de todos os itens e baixa tudo de uma vez.
 
-                item.produto.quantidade -= item.quantidade
-                item.produto.save()
-            compra.status = Compra.StatusCompra.REALIZADO
-            compra.save()
-        return Response(status=status.HTTP_200_OK, data={"status": "Compra finalizada"})
+        Se algum item não tiver estoque suficiente, nada é alterado.
+        """
+        compra = self.get_object()
+        try:
+            with transaction.atomic():
+                compra = Compra.objects.select_for_update().get(pk=compra.pk)
+                if compra.status != Compra.StatusCompra.CARRINHO:
+                    raise ValidationError({"detail": "Compra já finalizada."})
+
+                itens = list(compra.itens.all())
+                if not itens:
+                    raise ValidationError({"detail": "A compra não tem itens."})
+
+                # Trava os produtos sempre na mesma ordem para evitar deadlock entre compras concorrentes.
+                ids_produtos = [item.produto_id for item in itens]
+                produtos = {
+                    produto.pk: produto
+                    for produto in Produto.objects.select_for_update().filter(pk__in=ids_produtos).order_by("pk")
+                }
+                for item in itens:
+                    produto = produtos[item.produto_id]
+                    if item.quantidade > produto.quantidade:
+                        raise EstoqueInsuficiente(produto, produto.quantidade, item.quantidade)
+                    produto.quantidade -= item.quantidade
+                for produto in produtos.values():
+                    produto.save(update_fields=["quantidade"])
+
+                compra.status = Compra.StatusCompra.REALIZADO
+                compra.save(update_fields=["status"])
+        except EstoqueInsuficiente as erro:
+            return Response(erro.dados, status=status.HTTP_400_BAD_REQUEST)
+
+        compra = self.get_queryset().get(pk=compra.pk)
+        return Response(
+            {"detail": "Compra finalizada", "compra": CompraSerializer(compra, context=self.get_serializer_context()).data},
+            status=status.HTTP_200_OK,
+        )
 
     @action(detail=False, methods=["get"])
     def relatorio_vendas_mes(self, request):
-        agora = timezone.now()
-        inicio_mes = agora.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-        compras = Compra.objects.filter(status=Compra.StatusCompra.REALIZADO, data__gte=inicio_mes)
-        total_vendas = sum(compra.total for compra in compras)
-        quantidade_vendas = compras.count()
+        """Vendas do mês atual (compras já finalizadas). Usuário comum vê só as próprias; administrador, todas."""
+        inicio_mes = timezone.localtime().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        compras = self.get_queryset().exclude(status=Compra.StatusCompra.CARRINHO).filter(data__gte=inicio_mes)
+        total_item = ExpressionWrapper(
+            F("preco") * F("quantidade"), output_field=DecimalField(max_digits=12, decimal_places=2)
+        )
+        total = ItensCompra.objects.filter(compra__in=compras).aggregate(total=Sum(total_item))["total"] or Decimal("0")
 
         return Response(
             {
                 "status": "Relatório de vendas deste mês",
-                "total_vendas": total_vendas,
-                "quantidade_vendas": quantidade_vendas,
+                "mes": inicio_mes.strftime("%m/%Y"),
+                "total_vendas": f"{total:.2f}",
+                "quantidade_vendas": compras.count(),
             },
             status=status.HTTP_200_OK,
         )

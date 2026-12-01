@@ -6,9 +6,10 @@ from rest_framework.serializers import (
     HiddenField,
     IntegerField,
     ModelSerializer,
+    ValidationError,
 )
 
-from core.models import Compra, ItensCompra
+from core.models import Compra, Ingrediente, ItensCompra
 
 
 class ItensCompraSerializer(ModelSerializer):
@@ -26,9 +27,19 @@ class ItensCompraSerializer(ModelSerializer):
 class CriarEditarItensCompraSerializer(ModelSerializer):
     """Item de compra para escrita: o preço vem do produto, não do cliente."""
 
+    quantidade = IntegerField(min_value=1, error_messages={"min_value": "A quantidade deve ser de pelo menos 1."})
+
     class Meta:
         model = ItensCompra
         fields = ("produto", "quantidade", "observacoes")
+
+    def validate_produto(self, produto):
+        em_falta = produto.ingredientes.filter(status=Ingrediente.StatusIngrediente.EM_FALTA).first()
+        if em_falta:
+            raise ValidationError(
+                f'O produto "{produto.nome}" está indisponível: o ingrediente "{em_falta.descricao}" está em falta.'
+            )
+        return produto
 
 
 class CompraSerializer(ModelSerializer):
@@ -72,6 +83,12 @@ class CriarEditarCompraSerializer(ModelSerializer):
     class Meta:
         model = Compra
         fields = ("usuario", "itens")
+
+    def validate_itens(self, itens):
+        produtos = [item["produto"].pk for item in itens]
+        if len(produtos) != len(set(produtos)):
+            raise ValidationError("Um mesmo produto não pode aparecer duas vezes na compra; some as quantidades.")
+        return itens
 
     def create(self, validated_data):
         itens_data = validated_data.pop("itens")
