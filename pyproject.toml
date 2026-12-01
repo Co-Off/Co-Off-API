@@ -1,8 +1,8 @@
 [project]
-name = "livraria"
+name = "co-off-api"
 version = "1.0.0"
-description = "Uma API REST de uma livraria feita com Django e Django REST Framework."
-authors = [{ name = "Marco André Mendes", email = "marcoandre@gmail.com" }]
+description = "API REST da cafeteria Co-Off, feita com Django e Django REST Framework."
+authors = [{ name = "Daniel dos Santos Hinsching" }]
 dependencies = [
     'dj-database-url>=2.1.0',
     'django-cloudinary-storage>=0.3.0',

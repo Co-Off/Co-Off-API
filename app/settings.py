@@ -149,8 +149,8 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "<PROJETO> API",
-    "DESCRIPTION": "API para o projeto <descreva aqui seu projeto>.",
+    "TITLE": "Co-Off API",
+    "DESCRIPTION": "API REST da cafeteria Co-Off: catálogo de produtos, categorias, ingredientes e compras dos usuários.",
     "VERSION": "1.0.0",
 }
 
