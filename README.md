@@ -20,6 +20,7 @@ Projeto final de Desenvolvimento Web 2 (IFC Araquari), feito com Django, Django 
 8. [Testes](#8-testes)
 9. [Deploy no Fabroku](#9-deploy-no-fabroku)
 10. [O que mudou](#10-o-que-mudou)
+11. [Checklist da Parte 8](#11-checklist-da-parte-8)
 
 ## 1. Domínio e entidades
 
@@ -384,3 +385,19 @@ Para gerar uma `SECRET_KEY`: `python -c "from django.core.management.utils impor
 ## 10. O que mudou
 
 Esta API foi refatorada para a entrega final: autenticação JWT no lugar do login antigo, rotas no plural, migrations limpas, compra do usuário autenticado, regra de estoque com transação, consultas com filtro, busca, ordenação e paginação, e validações de cadastro. O comparativo completo, linha a linha, com exemplos de requisição e resposta, está em **[docs/ANTES-DEPOIS.md](docs/ANTES-DEPOIS.md)**, e as evidências em `docs/evidencias/`.
+
+## 11. Checklist da Parte 8
+
+| Requisito | Situação | Onde ver |
+|---|---|---|
+| API REST com CRUD completo | Feito | Seção 5. Produtos, categorias, ingredientes e compras. |
+| Persistência em banco de dados | Feito | SQLite no desenvolvimento e PostgreSQL em produção (`DATABASE_URL`). Migrations em `core/migrations/`. |
+| Validação e regra de negócio | Feito | Seção 2. Finalizar compra com controle de estoque e transação, e validações de cadastro. `core/tests/` (50 testes). |
+| Filtro, busca, ordenação e paginação | Feito | Seção 6. |
+| Apresentação | A fazer | Roteiro e comparativo em [docs/ANTES-DEPOIS.md](docs/ANTES-DEPOIS.md). |
+| Front-end (opcional) | Feito | Repositório `Co-Off-Vue`: loja e administração. |
+| 3 ou mais models (opcional) | Feito | `User`, `Categoria`, `Ingrediente`, `Produto`, `Compra` e `ItensCompra`. Diagrama em [docs/diagrama-models.md](docs/diagrama-models.md). |
+| Publicação (opcional) | Em andamento | URLs no topo deste README. Conferir que a API responde antes da apresentação. |
+| Autenticação (opcional) | Feito | Seção 4. JWT com SimpleJWT. |
+| README e documentação | Feito | Este arquivo, o Swagger em `/api/swagger/` e o `docs/`. |
+

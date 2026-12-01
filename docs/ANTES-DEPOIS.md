@@ -27,3 +27,29 @@ A coluna **Depois** é preenchida ao final de cada task, com o hash do commit e 
 | Documentação | `README.md` vazio | README completo: domínio e entidades (com diagrama), regras de negócio, instalação passo a passo com PDM e `.env.exemplo`, fluxo de autenticação JWT com curl, tabela de endpoints (método, rota, acesso, corpo e respostas), parâmetros de consulta, formato de erros, testes e deploy. Swagger com exemplos de requisição e resposta em `finalizar`, `relatorio_vendas_mes`, `usuarios/me` e `registro`. O script `pdm run loaddata` passou a carregar o `dump.json` (só catálogo) | `997d7c8` | Abrir o `README.md` no GitHub e o `/api/swagger/` (ações de compras com exemplos) |
 | Front | Dois repositórios (`Co-Off-Vue` e `Co-Off-ADM-Vue`), URL da API fixa, login pelo Passage | Um único front, `Co-Off-Vue`: loja e administração (`/admin`, protegida por guarda de rota que consulta `/api/usuarios/me/`). Passage removido; login e cadastro por e-mail e senha com store Pinia de `access`/`refresh`. Axios com `VITE_API_URL` (sem URL fixa no código), Bearer automático e refresh em 401 (uma vez só, mesmo com requisições simultâneas). Serviços nas rotas no plural e no formato `{page, page_size, total_pages, results}`; busca, ordenação e paginação na listagem; carrinho cria e finaliza a compra e mostra o erro de estoque, sem deixar compra pendente. `express`, `serve` e `counter.js` removidos; `.buildpacks`, `.static` e `static.json` para o Fabroku. `Co-Off-ADM-Vue` arquivado com aviso | `74ee76b` (API); `b15ef26` (Co-Off-Vue) | Entrar no front, buscar produtos, comprar com estoque insuficiente (mensagem) e depois com estoque; entrar como administrador e abrir `/admin` |
 | Deploy | `build.sh` para o Render e restos do Dokku antigo | Pronto para o Fabroku: `.python-version` (3.12), `Procfile` com `web` (gunicorn) e `release` (`migrate --noinput`), `requirements.txt` conferido e `dump.json` só com catálogo. Configuração de produção por variáveis de ambiente: `SECRET_KEY` obrigatória com `MODE=PRODUCTION`, `CORS_ALLOWED_ORIGINS` no lugar do CORS aberto, cabeçalho de HTTPS do proxy e cookies seguros, Cloudinary para imagens e `whitenoise` para estáticos. `build.sh` do Render removido. Comandos e variáveis no README (seção 9) | `ff384fc` | `manage.py check` e `collectstatic` com `MODE=PRODUCTION`; após o `fabroku deploy`, abrir `/api/swagger/` na URL publicada |
+
+## Resumo numérico
+
+Medido entre `d028af1` (antes) e `79db14c` (estado atual), só na API (`git diff --shortstat d028af1..79db14c`).
+
+| Medida | Antes | Depois |
+|---|---:|---:|
+| Commits desde a linha de base | 0 | 28 |
+| Arquivos alterados | | 73 (+6.098 / −2.691 linhas, contando os arquivos de dados e as evidências) |
+| Arquivos alterados, sem `dump.json`, `core.json`, `pdm.lock` e evidências | | 64 (+1.890 / −923) |
+| Migrations | 23 | 2 (`0001_initial` e a do grupo `administradores`) |
+| Testes automatizados | 0 | 50 |
+| Endpoints que respondiam 500 | 3 (`POST /api/compras/`, `finalizar` sem estoque e relatório do mês) | 0 |
+| Operações na API (sem docs e mídia) | 35 | 35 |
+| Rotas distintas | 18 | 20 |
+| Credencial de banco no código | 1 (senha do Postgres) | 0 |
+
+As operações da API continuam 35 de propósito: a refatoração corrigiu e protegeu o que existia em vez de multiplicar rotas. O que mudou foi a composição:
+
+- **Entraram:** `POST /api/registro/` e `POST /api/token/verify/`.
+- **Mudaram de lugar:** `/token/` e `/token/refresh/` passaram para `/api/token/` e `/api/token/refresh/`.
+- **Saíram:** o CRUD aberto de `users` (criar e apagar usuário por qualquer um). `usuarios` agora só lista, consulta e edita, e cada usuário vê apenas o próprio cadastro.
+- **Renomeadas no plural:** `produto` e `ingrediente`, mais `users` em português (`usuarios`).
+
+A lista completa do "antes" (`docs/evidencias/antes/`) e a do "depois" (`/api/swagger/`) são a fonte desses números.
+
