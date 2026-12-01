@@ -1,0 +1,132 @@
+# T02 - autenticacao JWT (fluxo: registro -> token -> Bearer)
+
+### POST /api/registro/  {"email": "maria@coff.com", "name": "Maria", "password": "senha12345"}
+HTTP 201
+{
+  "id": 5,
+  "email": "maria@coff.com",
+  "name": "Maria",
+  "cep": null,
+  "endereco": null,
+  "cpf": null,
+  "idade": null,
+  "telefone": null
+}
+
+### POST /api/registro/  {"email": "maria@coff.com", "name": "Maria", "password": "senha12345"}
+HTTP 400
+{
+  "email": [
+    "Usuário com este email já existe."
+  ]
+}
+
+### POST /api/registro/  {"email": "joao@coff.com", "name": "Joao", "password": "123"}
+HTTP 400
+{
+  "password": [
+    "Certifique-se de que este campo tenha mais de 8 caracteres."
+  ]
+}
+
+### POST /api/token/  {"email": "maria@coff.com", "password": "senha12345"}
+HTTP 200
+{
+  "refresh": "<token>",
+  "access": "<token>"
+}
+
+### POST /api/token/  {"email": "maria@coff.com", "password": "errada"}
+HTTP 401
+{
+  "detail": "Usuário e/ou senha incorreto(s)"
+}
+
+### POST /api/token/verify/  {"token": "<token>"}
+HTTP 200
+{}
+
+### POST /api/token/refresh/  {"refresh": "<token>"}
+HTTP 200
+{
+  "access": "<token>"
+}
+
+### GET /api/usuarios/me/
+Authorization: Bearer <access>
+HTTP 200
+{
+  "id": 5,
+  "email": "maria@coff.com",
+  "name": "Maria",
+  "cep": null,
+  "endereco": null,
+  "cpf": null,
+  "idade": null,
+  "telefone": null,
+  "administrador": false
+}
+
+### GET /api/usuarios/me/
+HTTP 401
+{
+  "detail": "As credenciais de autenticação não foram fornecidas."
+}
+
+### GET /api/usuarios/me/
+HTTP 401
+{
+  "detail": "As credenciais de autenticação não foram fornecidas."
+}
+
+### GET /api/usuarios/
+Authorization: Bearer <access>
+HTTP 200
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 5,
+      "email": "maria@coff.com",
+      "name": "Maria",
+      "cep": null,
+      "endereco": null,
+      "cpf": null,
+      "idade": null,
+      "telefone": null,
+      "administrador": false
+    }
+  ]
+}
+
+### GET /api/usuarios/
+HTTP 401
+{
+  "detail": "As credenciais de autenticação não foram fornecidas."
+}
+
+# Leitura publica / escrita protegida
+
+### GET /api/categorias/
+HTTP 200
+{
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "results": []
+}
+
+### POST /api/categorias/  {"descricao": "Teste"}
+HTTP 401
+{
+  "detail": "As credenciais de autenticação não foram fornecidas."
+}
+
+### POST /api/categorias/  {"descricao": "Teste"}
+Authorization: Bearer <access>
+HTTP 403
+{
+  "detail": "Você não tem permissão para executar essa ação."
+}

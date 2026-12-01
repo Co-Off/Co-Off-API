@@ -152,6 +152,7 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Co-Off API",
     "DESCRIPTION": "API REST da cafeteria Co-Off: catálogo de produtos, categorias, ingredientes e compras dos usuários.",
     "VERSION": "1.0.0",
+    "SWAGGER_UI_SETTINGS": {"persistAuthorization": True},
 }
 
 AUTH_USER_MODEL = "core.User"
