@@ -9,10 +9,10 @@ A coluna **Depois** é preenchida ao final de cada task, com o hash do commit e 
 | Autenticação | `core/authentication.py` com `TokenAuthentication` próprio: `Authorization: Token email:senha` em toda requisição (a senha trafega a cada chamada) | | | |
 | Login antigo | `User.passage_id` obrigatório e único; os fronts usam `@passageidentity/*` (serviço descontinuado) | | | |
 | SimpleJWT | Instalado, mas `/token/` está fora do prefixo `/api/`, não está em `DEFAULT_AUTHENTICATION_CLASSES` e não há `verify` nem `registro` | | | |
-| Segredos | `settings.py` usa como padrão uma URL do Postgres com senha, que fica exposta no Git | | | |
-| Repositório | `db.sqlite3` e `dump.json` (com usuário e sessão) versionados | | | |
-| Configuração | `DEBUG = os.getenv("DEBUG", "False")` é string e sempre conta como verdadeiro; `print(DATABASES)` no settings | | | |
-| Metadados | `pyproject.toml` fala em "livraria" e traz o nome do professor; Swagger com título `<PROJETO> API` | | | |
+| Segredos | `settings.py` usa como padrão uma URL do Postgres com senha, que fica exposta no Git | `DATABASES` usa `dj_database_url.config(default="sqlite:///db.sqlite3")`; sem credencial no código, e a `DATABASE_URL` vem do `.env` (modelo em `.env.exemplo`) | `39b32c0`, `8d00a1d` | `git grep postgres:// app/settings.py` não encontra nada |
+| Repositório | `db.sqlite3` e `dump.json` (com usuário e sessão) versionados | `db.sqlite3` fora do Git e no `.gitignore`; `dump.json` regerado só com catálogo (19 categorias, 15 ingredientes, 40 produtos e 38 imagens), sem usuário nem sessão | `53de69d`, `dee1dd3` | `git ls-files db.sqlite3` vazio; `loaddata dump.json` em banco limpo instala 112 objetos |
+| Configuração | `DEBUG = os.getenv("DEBUG", "False")` é string e sempre conta como verdadeiro; `print(DATABASES)` no settings | `DEBUG` booleano (`"True"`/`"1"` ligam, o resto desliga); `ALLOWED_HOSTS` e `CSRF_TRUSTED_ORIGINS` lidos do `.env`, separados por vírgula; `print` removido | `703e382` | `DEBUG=false` resulta em `settings.DEBUG == False`; sem `.env`, `ALLOWED_HOSTS` fica `['localhost', '127.0.0.1']` |
+| Metadados | `pyproject.toml` fala em "livraria" e traz o nome do professor; Swagger com título `<PROJETO> API` | Projeto `co-off-api` com descrição da cafeteria e autor correto; Swagger com título "Co-Off API" e descrição real; `passage-identity` e suas dependências fora do `requirements.txt`; `build.sh` do Render removido | `cb76952`, `fe19947` | Abrir `/api/swagger/` e ver o título "Co-Off API" |
 | Rotas | `produto` e `ingrediente` no singular, `categorias` e `compras` no plural, `users` em inglês | | | |
 | Migrations | 23 migrations com idas e voltas (`bebida`, `comida`, `isbn`...) | | | |
 | `POST /api/compras/` | Responde **500** (`NOT NULL constraint failed: usuario_id`): usuário e itens são somente leitura no serializer | | | |
