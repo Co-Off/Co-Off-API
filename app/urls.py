@@ -17,6 +17,7 @@ from drf_spectacular.views import (
 )
 
 from core.views import (
+    RegistroView,
     UserViewSet,
     CategoriaViewSet,
     CompraViewSet,
@@ -27,7 +28,7 @@ from core.views import (
 router = DefaultRouter()
 
 router.register(r"categorias", CategoriaViewSet)
-router.register(r"users", UserViewSet, basename="users")
+router.register(r"usuarios", UserViewSet, basename="usuarios")
 router.register(r"produto", ProdutoViewSet, basename="produto")
 router.register(r"ingrediente", IngredienteViewSet, basename="ingrediente")
 router.register(r"compras", CompraViewSet)
@@ -50,6 +51,7 @@ urlpatterns = [
     path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("api/token/verify/", TokenVerifyView.as_view(), name="token_verify"),
+    path("api/registro/", RegistroView.as_view(), name="registro"),
     # API
     path("api/", include(router.urls)),
 ]

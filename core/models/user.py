@@ -56,6 +56,15 @@ class User(AbstractBaseUser, PermissionsMixin):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
+    @property
+    def is_administrador(self):
+        """Superusuário, equipe ou membro do grupo "administradores"."""
+        return (
+            self.is_superuser
+            or self.is_staff
+            or self.groups.filter(name="administradores").exists()
+        )
+
     class Meta:
         """Meta options for the model."""
 

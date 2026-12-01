@@ -1,4 +1,4 @@
-from .user import UserViewSet
+from .user import RegistroView, UserViewSet
 from .categoria import CategoriaViewSet
 from .ingrediente import IngredienteViewSet
 from .produto import ProdutoViewSet
