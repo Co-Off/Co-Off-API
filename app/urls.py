@@ -29,8 +29,8 @@ router = DefaultRouter()
 
 router.register(r"categorias", CategoriaViewSet)
 router.register(r"usuarios", UserViewSet, basename="usuarios")
-router.register(r"produto", ProdutoViewSet, basename="produto")
-router.register(r"ingrediente", IngredienteViewSet, basename="ingrediente")
+router.register(r"produtos", ProdutoViewSet, basename="produtos")
+router.register(r"ingredientes", IngredienteViewSet, basename="ingredientes")
 router.register(r"compras", CompraViewSet)
 
 urlpatterns = [

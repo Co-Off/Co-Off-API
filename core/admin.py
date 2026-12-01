@@ -17,7 +17,7 @@ class UserAdmin(BaseUserAdmin):
     list_display = ["email", "name"]
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        (_("Personal Info"), {"fields": ("name", "passage_id")}),
+        (_("Personal Info"), {"fields": ("name",)}),
         (_("Additional Info"), {"fields": ("cep", "endereco", "cpf", "idade", "telefone")}),
         (
             _("Permissions"),
@@ -54,9 +54,31 @@ class UserAdmin(BaseUserAdmin):
 
 
 admin.site.register(models.User, UserAdmin)
-admin.site.register(models.Categoria)
-admin.site.register(models.Ingrediente)
-admin.site.register(models.Produto)
+
+
+@admin.register(models.Categoria)
+class CategoriaAdmin(admin.ModelAdmin):
+    list_display = ("descricao",)
+    search_fields = ("descricao",)
+    ordering = ("descricao",)
+
+
+@admin.register(models.Ingrediente)
+class IngredienteAdmin(admin.ModelAdmin):
+    list_display = ("descricao", "status")
+    list_filter = ("status",)
+    search_fields = ("descricao",)
+    ordering = ("descricao",)
+
+
+@admin.register(models.Produto)
+class ProdutoAdmin(admin.ModelAdmin):
+    list_display = ("nome", "preco", "quantidade")
+    list_filter = ("categorias",)
+    search_fields = ("nome", "descricao")
+    filter_horizontal = ("categorias", "ingredientes")
+    ordering = ("nome",)
+
 
 class ItensCompraInline(admin.TabularInline):
     model = ItensCompra
@@ -65,9 +87,9 @@ class ItensCompraInline(admin.TabularInline):
 
 @admin.register(Compra)
 class CompraAdmin(admin.ModelAdmin):
-    list_display = ("usuario", "status")
-    search_fields = ("usuario", "status")
-    list_filter = ("usuario", "status")
-    ordering = ("usuario", "status")
+    list_display = ("id", "usuario", "status", "data")
+    search_fields = ("usuario__email",)
+    list_filter = ("status",)
+    ordering = ("-data",)
     list_per_page = 25
     inlines = [ItensCompraInline]
