@@ -1,5 +1,7 @@
+from django.db.models import ProtectedError
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema, extend_schema_view
+from rest_framework.exceptions import ValidationError
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.viewsets import ModelViewSet
 
@@ -29,3 +31,12 @@ class ProdutoViewSet(ModelViewSet):
     search_fields = ("nome", "descricao")
     ordering_fields = ("nome", "preco", "quantidade")
     ordering = ("nome", "id")
+
+    def perform_destroy(self, instance):
+        # Itens de compra protegem o produto: sem isso a exclusão estouraria em erro 500.
+        try:
+            super().perform_destroy(instance)
+        except ProtectedError:
+            raise ValidationError(
+                {"detail": f'Não é possível excluir o produto "{instance.nome}": ele faz parte de compras já registradas.'}
+            )
