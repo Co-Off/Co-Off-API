@@ -16,12 +16,16 @@ MODE = os.getenv("MODE")
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure")
-DEBUG = os.getenv("DEBUG", "False")
-ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000",
-    "http://localhost:8000",
-]
+DEBUG = os.getenv("DEBUG", "False").lower() in ("1", "true")
+
+
+def lista_do_env(nome, padrao=""):
+    """Lê uma variável de ambiente com valores separados por vírgula."""
+    return [item.strip() for item in os.getenv(nome, padrao).split(",") if item.strip()]
+
+
+ALLOWED_HOSTS = lista_do_env("ALLOWED_HOSTS", "localhost,127.0.0.1")
+CSRF_TRUSTED_ORIGINS = lista_do_env("CSRF_TRUSTED_ORIGINS", "http://localhost:3000,http://localhost:8000")
 
 # Application definition
 INSTALLED_APPS = [
@@ -163,6 +167,3 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "PAGE_SIZE": 100,
 }
-
-
-print(f"{MODE = } \n{MEDIA_URL = } \n{DATABASES = }")
