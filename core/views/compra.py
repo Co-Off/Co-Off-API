@@ -3,13 +3,38 @@ from django.db import transaction
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
-from core.serializers import CompraSerializer
+from core.serializers import (
+    CompraSerializer,
+    CriarEditarCompraSerializer,
+    ListarCompraSerializer,
+)
 
 
 class CompraViewSet(ModelViewSet):
     queryset = Compra.objects.all()
-    serializer_class = CompraSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        # Usuário comum só enxerga as próprias compras; administrador enxerga todas.
+        queryset = (
+            Compra.objects.select_related("usuario")
+            .prefetch_related("itens__produto")
+            .order_by("-data", "-id")
+        )
+        if getattr(self, "swagger_fake_view", False):
+            return queryset.none()
+        if self.request.user.is_administrador:
+            return queryset
+        return queryset.filter(usuario=self.request.user)
+
+    def get_serializer_class(self):
+        if self.action == "list":
+            return ListarCompraSerializer
+        if self.action in ("create", "update", "partial_update"):
+            return CriarEditarCompraSerializer
+        return CompraSerializer
 
     @action(detail=True, methods=["post"])
     def finalizar(self, request, pk=None):

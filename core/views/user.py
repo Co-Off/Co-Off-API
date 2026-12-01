@@ -27,6 +27,8 @@ class UserViewSet(ListModelMixin, RetrieveModelMixin, UpdateModelMixin, GenericV
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return User.objects.none()
         if self.request.user.is_administrador:
             return super().get_queryset()
         return super().get_queryset().filter(pk=self.request.user.pk)

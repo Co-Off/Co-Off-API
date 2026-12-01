@@ -8,5 +8,4 @@ from .compra import (
     ListarCompraSerializer,
     ItensCompraSerializer,
     CriarEditarItensCompraSerializer,
-    ListarItensCompraSerializer,
 )
