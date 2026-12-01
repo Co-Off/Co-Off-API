@@ -4,7 +4,8 @@ from django.db import transaction
 from django.db.models import DecimalField, ExpressionWrapper, F, Sum
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
-from drf_spectacular.utils import extend_schema, extend_schema_view
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiExample, extend_schema, extend_schema_view
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -88,6 +89,50 @@ class CompraViewSet(ModelViewSet):
         self._exige_carrinho(instance)
         super().perform_destroy(instance)
 
+    @extend_schema(
+        request=None,
+        responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT, 404: OpenApiTypes.OBJECT},
+        examples=[
+            OpenApiExample(
+                "Compra finalizada",
+                value={
+                    "detail": "Compra finalizada",
+                    "compra": {
+                        "id": 1,
+                        "usuario": "ana@exemplo.com",
+                        "status": "Realizado",
+                        "data": "2026-11-30T23:45:06-03:00",
+                        "total": "29.00",
+                        "itens": [
+                            {
+                                "id": 1,
+                                "produto": 2,
+                                "produto_nome": "Hot Drip",
+                                "quantidade": 2,
+                                "preco": "3.50",
+                                "total": "7.00",
+                                "observacoes": None,
+                            }
+                        ],
+                    },
+                },
+                response_only=True,
+                status_codes=["200"],
+            ),
+            OpenApiExample(
+                "Estoque insuficiente (nada é alterado)",
+                value={"detail": "Estoque insuficiente", "produto": "Hot Drip", "disponivel": 2, "solicitado": 3},
+                response_only=True,
+                status_codes=["400"],
+            ),
+            OpenApiExample(
+                "Compra já finalizada",
+                value={"detail": "Compra já finalizada."},
+                response_only=True,
+                status_codes=["400"],
+            ),
+        ],
+    )
     @action(detail=True, methods=["post"])
     def finalizar(self, request, pk=None):
         """Finaliza a compra: confere o estoque de todos os itens e baixa tudo de uma vez.
@@ -130,7 +175,23 @@ class CompraViewSet(ModelViewSet):
             status=status.HTTP_200_OK,
         )
 
-    @action(detail=False, methods=["get"])
+    @extend_schema(
+        responses={200: OpenApiTypes.OBJECT},
+        filters=False,
+        examples=[
+            OpenApiExample(
+                "Vendas do mês",
+                value={
+                    "status": "Relatório de vendas deste mês",
+                    "mes": "11/2026",
+                    "total_vendas": "22.98",
+                    "quantidade_vendas": 1,
+                },
+                response_only=True,
+            )
+        ],
+    )
+    @action(detail=False, methods=["get"], pagination_class=None, filter_backends=[])
     def relatorio_vendas_mes(self, request):
         """Vendas do mês atual (compras já finalizadas). Usuário comum vê só as próprias; administrador, todas."""
         inicio_mes = timezone.localtime().replace(day=1, hour=0, minute=0, second=0, microsecond=0)

@@ -18,6 +18,7 @@ from .validacoes import TextoUnicoMixin
 class ProdutoSerializer(TextoUnicoMixin, ModelSerializer):
     campo_unico = "nome"
     rotulo_unico = "nome"
+    artigo_unico = "O"
     tamanho_minimo = 3
 
     preco = DecimalField(

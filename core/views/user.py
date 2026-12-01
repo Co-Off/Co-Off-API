@@ -1,3 +1,4 @@
+from drf_spectacular.utils import OpenApiExample, extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.generics import CreateAPIView
@@ -10,6 +11,15 @@ from core.models import User
 from core.serializers import RegistroSerializer, UserSerializer
 
 
+@extend_schema(
+    examples=[
+        OpenApiExample(
+            "Cadastro",
+            value={"email": "ana@exemplo.com", "name": "Ana", "password": "senha12345"},
+            request_only=True,
+        )
+    ]
+)
 class RegistroView(CreateAPIView):
     """Cadastro público de usuário."""
 
@@ -33,7 +43,27 @@ class UserViewSet(ListModelMixin, RetrieveModelMixin, UpdateModelMixin, GenericV
             return super().get_queryset()
         return super().get_queryset().filter(pk=self.request.user.pk)
 
-    @action(detail=False, methods=["get"])
+    @extend_schema(
+        responses=UserSerializer,
+        examples=[
+            OpenApiExample(
+                "Usuário autenticado",
+                value={
+                    "id": 1,
+                    "email": "ana@exemplo.com",
+                    "name": "Ana",
+                    "cep": None,
+                    "endereco": None,
+                    "cpf": None,
+                    "idade": None,
+                    "telefone": None,
+                    "administrador": False,
+                },
+                response_only=True,
+            )
+        ],
+    )
+    @action(detail=False, methods=["get"], pagination_class=None)
     def me(self, request):
         """Retorna o usuário autenticado."""
         return Response(self.get_serializer(request.user).data, status=status.HTTP_200_OK)
