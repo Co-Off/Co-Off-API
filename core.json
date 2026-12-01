@@ -1,1482 +1,1479 @@
 [
-{
-  "model": "uploader.image",
-  "pk": 12,
-  "fields": {
-    "attachment_key": "237bba81-10cc-46c4-a7c7-f0ff235ce116",
-    "public_id": "6311d51f-0dcf-4b75-940f-7d0a74308671",
-    "file": "images/6311d51f-0dcf-4b75-940f-7d0a74308671.png",
-    "description": "Drip Coffee Box Kraft",
-    "uploaded_on": "2024-10-09T19:40:38.548Z"
+  {
+    "model": "uploader.image",
+    "pk": 12,
+    "fields": {
+      "attachment_key": "237bba81-10cc-46c4-a7c7-f0ff235ce116",
+      "public_id": "6311d51f-0dcf-4b75-940f-7d0a74308671",
+      "file": "images/6311d51f-0dcf-4b75-940f-7d0a74308671.png",
+      "description": "Drip Coffee Box Kraft",
+      "uploaded_on": "2024-10-09T19:40:38.548Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 13,
+    "fields": {
+      "attachment_key": "7f671bf3-2b19-4c7d-817f-854e89f1a177",
+      "public_id": "7ac26c2b-71d6-4735-a0e8-c6bb1869f770",
+      "file": "images/7ac26c2b-71d6-4735-a0e8-c6bb1869f770.png",
+      "description": "Matcha Tonka Latte",
+      "uploaded_on": "2024-10-09T19:40:48.564Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 14,
+    "fields": {
+      "attachment_key": "ed8014e2-b117-43a4-a3c1-1981a706d8bf",
+      "public_id": "21b448ea-5a99-4d0c-94bb-ce252f78e0e4",
+      "file": "images/21b448ea-5a99-4d0c-94bb-ce252f78e0e4.png",
+      "description": "Cold Drip V60 + Milk",
+      "uploaded_on": "2024-10-09T19:40:58.315Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 16,
+    "fields": {
+      "attachment_key": "bcc58bcf-4688-42a2-bd39-f0d3aac80db0",
+      "public_id": "b1cdcde9-1fb7-4c2f-a40c-7186e4873028",
+      "file": "images/b1cdcde9-1fb7-4c2f-a40c-7186e4873028.png",
+      "description": "Vanilla Latte",
+      "uploaded_on": "2024-10-09T19:41:24.092Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 17,
+    "fields": {
+      "attachment_key": "fbf2f148-ef05-46bf-b6ac-aa2604dbbde9",
+      "public_id": "bf2c412a-bdc0-4157-867a-fb95455a43b8",
+      "file": "images/bf2c412a-bdc0-4157-867a-fb95455a43b8.png",
+      "description": "Matcha Vanilla Latte",
+      "uploaded_on": "2024-10-09T19:41:42.235Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 18,
+    "fields": {
+      "attachment_key": "1afb80f9-9963-4d4a-9673-35e3258cf35b",
+      "public_id": "14cbf9db-f99d-4594-9070-67a3e9fca9bd",
+      "file": "images/14cbf9db-f99d-4594-9070-67a3e9fca9bd.png",
+      "description": "Tonka Latte",
+      "uploaded_on": "2024-10-09T19:41:58.411Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 19,
+    "fields": {
+      "attachment_key": "47b9434c-7436-43f8-89ea-167a1b37cd68",
+      "public_id": "06f34cbf-5810-4ac4-b426-e7d37c0642e9",
+      "file": "images/06f34cbf-5810-4ac4-b426-e7d37c0642e9.png",
+      "description": "Cold Drip V60",
+      "uploaded_on": "2024-10-09T19:42:09.995Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 20,
+    "fields": {
+      "attachment_key": "4cc7a3a2-238a-4fc5-8234-2c47e6779257",
+      "public_id": "28227120-f5ee-4349-aebc-a8f6d053faec",
+      "file": "images/28227120-f5ee-4349-aebc-a8f6d053faec.png",
+      "description": "Pão de Queijo",
+      "uploaded_on": "2024-10-09T19:42:20.235Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 21,
+    "fields": {
+      "attachment_key": "295f4c6c-f6e7-4755-85b3-3d177623e845",
+      "public_id": "e18f83a3-c159-469e-a3c1-d8ed4c459f2b",
+      "file": "images/e18f83a3-c159-469e-a3c1-d8ed4c459f2b.png",
+      "description": "Quiche",
+      "uploaded_on": "2024-10-09T19:42:33.283Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 22,
+    "fields": {
+      "attachment_key": "e485dc77-f324-4417-84c2-299e1bfa0dac",
+      "public_id": "87585b32-cef1-4ac8-b7d8-bf19d58c66cf",
+      "file": "images/87585b32-cef1-4ac8-b7d8-bf19d58c66cf.png",
+      "description": "Golden Latte",
+      "uploaded_on": "2024-10-09T19:42:43.715Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 23,
+    "fields": {
+      "attachment_key": "9cc4a5ca-e450-4335-a0bd-6fb8234e4ed5",
+      "public_id": "2be871a9-41ac-4a37-962b-3b0b3919cdd5",
+      "file": "images/2be871a9-41ac-4a37-962b-3b0b3919cdd5.png",
+      "description": "Croissant com geleia",
+      "uploaded_on": "2024-10-09T19:42:53.355Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 24,
+    "fields": {
+      "attachment_key": "f7c704c0-525e-47d7-ad5c-21513c10cb2a",
+      "public_id": "49b49db7-f6b1-44d4-8a08-c69ecc8eb25c",
+      "file": "images/49b49db7-f6b1-44d4-8a08-c69ecc8eb25c.png",
+      "description": "Cappuccino",
+      "uploaded_on": "2024-10-09T19:43:02.851Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 25,
+    "fields": {
+      "attachment_key": "134e7c9f-4e8d-4d14-92cd-9a7d14e1dd9c",
+      "public_id": "59d078ee-7f36-4b92-baf7-eae8cd86f489",
+      "file": "images/59d078ee-7f36-4b92-baf7-eae8cd86f489.png",
+      "description": "Pain au Chocolat",
+      "uploaded_on": "2024-10-09T19:43:14.587Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 26,
+    "fields": {
+      "attachment_key": "33685c53-5205-4b77-8c5b-17706e74e9e1",
+      "public_id": "21f29cf8-7333-4f88-bdd2-f467800b27de",
+      "file": "images/21f29cf8-7333-4f88-bdd2-f467800b27de.png",
+      "description": "Kraft edition - 250g",
+      "uploaded_on": "2024-10-09T19:43:27.211Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 27,
+    "fields": {
+      "attachment_key": "443db267-42a1-4297-aa89-cdf5b8c9d497",
+      "public_id": "23a44650-2480-4950-ad0d-63bf4c54660a",
+      "file": "images/23a44650-2480-4950-ad0d-63bf4c54660a.png",
+      "description": "Caramel muffin",
+      "uploaded_on": "2024-10-09T19:43:37.370Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 28,
+    "fields": {
+      "attachment_key": "c5470ac0-f91c-4706-a1d7-b8a9b3697d21",
+      "public_id": "07405392-5e19-4e87-a3cd-7419466c9105",
+      "file": "images/07405392-5e19-4e87-a3cd-7419466c9105.png",
+      "description": "Croissant",
+      "uploaded_on": "2024-10-09T19:43:52.195Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 29,
+    "fields": {
+      "attachment_key": "7d5fbe12-fad5-42e8-9c68-0c0ae4ec59f3",
+      "public_id": "8055c9ee-412c-438b-8498-3731c71cbab5",
+      "file": "images/8055c9ee-412c-438b-8498-3731c71cbab5.png",
+      "description": "Americano",
+      "uploaded_on": "2024-10-09T19:44:28.379Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 30,
+    "fields": {
+      "attachment_key": "5adb5f58-d72e-4161-9719-ee1a58c9d812",
+      "public_id": "b4ef6308-57a5-4493-8e75-fbbe11f5d192",
+      "file": "images/b4ef6308-57a5-4493-8e75-fbbe11f5d192.png",
+      "description": "Matcha Can - 30g",
+      "uploaded_on": "2024-10-09T19:44:41.203Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 31,
+    "fields": {
+      "attachment_key": "ac1e0233-8afb-4b7a-b518-a0036f8176f8",
+      "public_id": "98e57274-7a07-4215-a1d6-0ece45397c65",
+      "file": "images/98e57274-7a07-4215-a1d6-0ece45397c65.png",
+      "description": "Suco Greenpeople Verde",
+      "uploaded_on": "2024-10-09T19:44:52.619Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 32,
+    "fields": {
+      "attachment_key": "a8a3da74-d642-49d3-ab83-ffb9407e09ef",
+      "public_id": "55ca7a35-ecba-4d2c-b20a-a1267990f2bc",
+      "file": "images/55ca7a35-ecba-4d2c-b20a-a1267990f2bc.png",
+      "description": "Suco Greenpeople de Abacaxi e Hortelã",
+      "uploaded_on": "2024-10-09T19:45:05.452Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 33,
+    "fields": {
+      "attachment_key": "b94831e1-d1a2-4217-90bf-c4043cadd35d",
+      "public_id": "f32476f1-5e26-4757-ae22-1743b4226396",
+      "file": "images/f32476f1-5e26-4757-ae22-1743b4226396.png",
+      "description": "Suco Greenpeople de Laranja",
+      "uploaded_on": "2024-10-09T19:45:16.883Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 34,
+    "fields": {
+      "attachment_key": "a7f01d7a-faf8-4fbf-aa66-d23ea9b45886",
+      "public_id": "a988fc67-96a2-4f7f-96ef-0e141660a630",
+      "file": "images/a988fc67-96a2-4f7f-96ef-0e141660a630.png",
+      "description": "Fritz Limo",
+      "uploaded_on": "2024-10-09T19:45:29.147Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 35,
+    "fields": {
+      "attachment_key": "e04b661f-6d9f-415f-b13c-c5785ea058ee",
+      "public_id": "3acc4317-111b-40ff-a3de-ab887b01cf70",
+      "file": "images/3acc4317-111b-40ff-a3de-ab887b01cf70.png",
+      "description": "Refill Matcha Sachet - 30g",
+      "uploaded_on": "2024-10-09T19:45:46.443Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 36,
+    "fields": {
+      "attachment_key": "418bccb8-d02b-4662-a03f-fad382293e56",
+      "public_id": "2a0ab23b-a4ea-4693-90de-a4f5ef37c463",
+      "file": "images/2a0ab23b-a4ea-4693-90de-a4f5ef37c463.png",
+      "description": "Pure Black (Double Shot)",
+      "uploaded_on": "2024-10-09T19:47:13.539Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 37,
+    "fields": {
+      "attachment_key": "5419e67c-61fb-484f-807b-2d65c88393ae",
+      "public_id": "50c909a2-2b38-4e9a-8106-f66fa9275dd1",
+      "file": "images/50c909a2-2b38-4e9a-8106-f66fa9275dd1.png",
+      "description": "Black edition - 250g",
+      "uploaded_on": "2024-10-09T19:47:33.586Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 38,
+    "fields": {
+      "attachment_key": "81392954-880a-4889-be73-5a07cbd7d44a",
+      "public_id": "c4368033-c60f-462a-947d-fddeaf0a9577",
+      "file": "images/c4368033-c60f-462a-947d-fddeaf0a9577.png",
+      "description": "White Bag - 250g",
+      "uploaded_on": "2024-10-09T19:47:47.082Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 39,
+    "fields": {
+      "attachment_key": "834eb0a1-0bce-4e06-b533-b9b0b205eb02",
+      "public_id": "cf281c98-95ff-491e-944f-0327e8ee1614",
+      "file": "images/cf281c98-95ff-491e-944f-0327e8ee1614.png",
+      "description": "Drip Coffee Box White",
+      "uploaded_on": "2024-10-09T19:48:27.530Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 40,
+    "fields": {
+      "attachment_key": "122355e5-9829-4158-a8c4-d249b65315aa",
+      "public_id": "efc2f520-825f-40f4-8639-18f90a226e9e",
+      "file": "images/efc2f520-825f-40f4-8639-18f90a226e9e.png",
+      "description": "Água sem Gás",
+      "uploaded_on": "2024-10-09T19:48:51.560Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 41,
+    "fields": {
+      "attachment_key": "d25efee2-c152-467d-b1a5-1983dd4312e6",
+      "public_id": "beb5bfc1-eb39-4522-8575-e8600272f7dd",
+      "file": "images/beb5bfc1-eb39-4522-8575-e8600272f7dd.png",
+      "description": "Fritz Kola",
+      "uploaded_on": "2024-10-09T19:49:01.722Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 42,
+    "fields": {
+      "attachment_key": "3221add8-0edb-4f03-b7bc-842d67ff1f1c",
+      "public_id": "1d34507f-acd8-45fb-9d08-ae69651e5129",
+      "file": "images/1d34507f-acd8-45fb-9d08-ae69651e5129.png",
+      "description": "Água com Gás",
+      "uploaded_on": "2024-10-09T19:49:11.209Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 43,
+    "fields": {
+      "attachment_key": "4eaf5b69-6df8-44b2-ac49-24e310f2b97f",
+      "public_id": "971e1e7d-034d-4cd2-be43-0d731127b48f",
+      "file": "images/971e1e7d-034d-4cd2-be43-0d731127b48f.png",
+      "description": "Leite Vegetal Nude - 1L",
+      "uploaded_on": "2024-10-09T19:49:24.089Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 44,
+    "fields": {
+      "attachment_key": "d02bc5b2-67ab-4889-abe3-520a7fa027b5",
+      "public_id": "3635360c-e0ae-4b56-9d5b-7bece9a35ef4",
+      "file": "images/3635360c-e0ae-4b56-9d5b-7bece9a35ef4.png",
+      "description": "White Bag - 1Kg",
+      "uploaded_on": "2024-10-09T19:49:45.161Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 45,
+    "fields": {
+      "attachment_key": "83fbbb76-873c-4999-a6f4-fd9b3df2a122",
+      "public_id": "5a2e0b8c-7de7-4ad9-84ba-12c242302675",
+      "file": "images/5a2e0b8c-7de7-4ad9-84ba-12c242302675.png",
+      "description": "Chai Latte",
+      "uploaded_on": "2024-10-11T17:39:01.273Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 46,
+    "fields": {
+      "attachment_key": "62deef19-7723-47d6-9a25-f13874835ed9",
+      "public_id": "c81bdf9e-3f8b-47ac-aa7d-a2955ed3d1e6",
+      "file": "images/c81bdf9e-3f8b-47ac-aa7d-a2955ed3d1e6.png",
+      "description": "Chai Iced Latte",
+      "uploaded_on": "2024-10-14T14:12:58.949Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 47,
+    "fields": {
+      "attachment_key": "c86d08fa-f900-4ff1-8d2b-6485f17b393e",
+      "public_id": "d680e4bb-b2f5-4422-baa2-215d64acfba5",
+      "file": "images/d680e4bb-b2f5-4422-baa2-215d64acfba5.png",
+      "description": "Iced Chocolate",
+      "uploaded_on": "2024-10-14T14:16:46.758Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 48,
+    "fields": {
+      "attachment_key": "7a4704da-1db6-43c8-8441-f554a7fe51c1",
+      "public_id": "2985c2a2-6d8f-4c36-a209-84fdaaecd02e",
+      "file": "images/2985c2a2-6d8f-4c36-a209-84fdaaecd02e.png",
+      "description": "Iced Coconut",
+      "uploaded_on": "2024-10-14T14:24:06.979Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 49,
+    "fields": {
+      "attachment_key": "4aa5f2db-39d7-443f-b02d-8e0952b5e020",
+      "public_id": "94e824f3-07aa-415c-8ec3-825dc0ec9ac0",
+      "file": "images/94e824f3-07aa-415c-8ec3-825dc0ec9ac0.png",
+      "description": "Tonka Iced Latte",
+      "uploaded_on": "2024-10-14T14:27:49.606Z"
+    }
+  },
+  {
+    "model": "uploader.image",
+    "pk": 50,
+    "fields": {
+      "attachment_key": "a46cf29b-af8e-464a-a378-8bbc33b7e9ea",
+      "public_id": "72a44077-99bc-416b-9a6c-9baf66e5cd85",
+      "file": "images/72a44077-99bc-416b-9a6c-9baf66e5cd85.png",
+      "description": "Muffin Tradicional",
+      "uploaded_on": "2024-10-14T14:29:48.446Z"
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$10MDUQTgRodFsnTWpuVgCc$jC9wXGeY3QhvjkSb7Ff4RLZOwcA9+KV+5khidKE1EFU=",
+      "last_login": "2024-11-11T13:56:15.403Z",
+      "is_superuser": true,
+      "email": "a@a.com",
+      "name": "Superusuário",
+      "cep": null,
+      "endereco": null,
+      "cpf": null,
+      "idade": null,
+      "telefone": null,
+      "is_active": true,
+      "is_staff": true,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$kUOkMZIXsPwi44nxy3hnnf$yYwWlc/LDIK60G8gA3mZ+E0ELANWDjt11JXEGxE1uVM=",
+      "last_login": "2024-10-02T19:25:14.123Z",
+      "is_superuser": false,
+      "email": "luisc.martinsjunior5@gmail.com",
+      "name": "Luís Carlos Martins Junior",
+      "cep": "89208-751",
+      "endereco": "Avenida Paulo Schroeder 2399",
+      "cpf": "073.944.269-47",
+      "idade": 18,
+      "telefone": "47996206490",
+      "is_active": true,
+      "is_staff": true,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$Xbuu969H5kIo4BBpyziPFI$vJbjIfiNOq6JouVEn7mNC5FKYClwjA5P4cZFMcrJSHk=",
+      "last_login": "2024-10-02T19:28:50.263Z",
+      "is_superuser": true,
+      "email": "gerencia01@gmail.com",
+      "name": "Gerencia 01",
+      "cep": null,
+      "endereco": null,
+      "cpf": null,
+      "idade": null,
+      "telefone": null,
+      "is_active": true,
+      "is_staff": true,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 1,
+    "fields": {
+      "descricao": "Gelada"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 2,
+    "fields": {
+      "descricao": "Quente"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 3,
+    "fields": {
+      "descricao": "Café"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 4,
+    "fields": {
+      "descricao": "Chá"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 5,
+    "fields": {
+      "descricao": "Frapê"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 6,
+    "fields": {
+      "descricao": "Frappuccino"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 7,
+    "fields": {
+      "descricao": "Gluten-Free"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 8,
+    "fields": {
+      "descricao": "Lactose-Free"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 10,
+    "fields": {
+      "descricao": "Leite"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 11,
+    "fields": {
+      "descricao": "Chai"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 12,
+    "fields": {
+      "descricao": "Bebidas"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 13,
+    "fields": {
+      "descricao": "Pó de Café"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 14,
+    "fields": {
+      "descricao": "Refrigerante"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 15,
+    "fields": {
+      "descricao": "Chá em Pó"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 16,
+    "fields": {
+      "descricao": "Puristas"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 17,
+    "fields": {
+      "descricao": "Autorais"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 18,
+    "fields": {
+      "descricao": "Comidas"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 19,
+    "fields": {
+      "descricao": "Tonka"
+    }
+  },
+  {
+    "model": "core.categoria",
+    "pk": 20,
+    "fields": {
+      "descricao": "Suco"
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 3,
+    "fields": {
+      "descricao": "Banana",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 5,
+    "fields": {
+      "descricao": "Café",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 6,
+    "fields": {
+      "descricao": "Leite",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 7,
+    "fields": {
+      "descricao": "Chá verde",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 8,
+    "fields": {
+      "descricao": "Chai",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 9,
+    "fields": {
+      "descricao": "Chocolate",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 10,
+    "fields": {
+      "descricao": "Coco",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 11,
+    "fields": {
+      "descricao": "Essência de Baunilha",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 12,
+    "fields": {
+      "descricao": "Laranja",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 13,
+    "fields": {
+      "descricao": "Matcha",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 14,
+    "fields": {
+      "descricao": "Caramelo",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 15,
+    "fields": {
+      "descricao": "Geleia de Frutas Vermelhas",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 16,
+    "fields": {
+      "descricao": "Curcuma",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 17,
+    "fields": {
+      "descricao": "Queijo",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.ingrediente",
+    "pk": 18,
+    "fields": {
+      "descricao": "Polvilho",
+      "status": 1
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 2,
+    "fields": {
+      "nome": "Hot Drip",
+      "descricao": "Café coado. O método perfeito para apreciar um bom café especial.",
+      "preco": "3.50",
+      "quantidade": 20,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 29,
+      "categorias": [
+        2,
+        3,
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 3,
+    "fields": {
+      "nome": "Pure Black Double Shot - 36ml",
+      "descricao": "O Espresso duplo, 18g de café em 36ml de água.",
+      "preco": "7.99",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 36,
+      "categorias": [
+        2,
+        3,
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 4,
+    "fields": {
+      "nome": "Americano - 160ml",
+      "descricao": "Um Pure Black diluído em 120ml de água. (café especial)",
+      "preco": "10.99",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 29,
+      "categorias": [
+        2,
+        3,
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 5,
+    "fields": {
+      "nome": "Cappuccino - 230ml",
+      "descricao": "Cappuccino italiano: Leite vaporizado em um single shot de espresso (9g de café)",
+      "preco": "10.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5,
+        6
+      ],
+      "imagem": 24,
+      "categorias": [
+        2,
+        3,
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 6,
+    "fields": {
+      "nome": "Chai Latte - 230ml",
+      "descricao": "Chai e leite vaporizado. Mix de canela, gengibre, erva-doce, pimenta preta, cravo e anis.",
+      "preco": "10.99",
+      "quantidade": 1000,
+      "ingredientes": [
+        6
+      ],
+      "imagem": 45,
+      "categorias": [
+        2,
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 7,
+    "fields": {
+      "nome": "Cold Drip",
+      "descricao": "Coado gelado, com pedras de gelo (400 ml)",
+      "preco": "4.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 19,
+      "categorias": [
+        1,
+        3,
+        7,
+        8,
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 8,
+    "fields": {
+      "nome": "Cold Drip + Milk - (400 ml)",
+      "descricao": "O coado perfeito com um toque de leite",
+      "preco": "6.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5,
+        6
+      ],
+      "imagem": 14,
+      "categorias": [
+        1,
+        3,
+        10,
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 9,
+    "fields": {
+      "nome": "White Bag - 1Kg",
+      "descricao": "Café especial - Blend - 80 a 85 pontos",
+      "preco": "59.99",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 44,
+      "categorias": [
+        13
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 10,
+    "fields": {
+      "nome": "Nude Edição Barista",
+      "descricao": "Leite Vegetal Nude",
+      "preco": "20.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 43,
+      "categorias": [
+        7,
+        8
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 11,
+    "fields": {
+      "nome": "Água com Gás",
+      "descricao": "Água Mineral com Gás",
+      "preco": "5.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 42,
+      "categorias": [
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 12,
+    "fields": {
+      "nome": "Fritz Kola",
+      "descricao": "Contém extrato de noz de cola e cafeína natural – um estímulo inconfundível.Vegano.",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 41,
+      "categorias": [
+        1,
+        12,
+        14
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 13,
+    "fields": {
+      "nome": "Água sem Gás",
+      "descricao": "Água Mineral sem Gás",
+      "preco": "5.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 40,
+      "categorias": [
+        12
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 14,
+    "fields": {
+      "nome": "Drip Coffee Box White",
+      "descricao": "8 sachês com 10g cada. Sachê de café White moído com filtro para fazer um coado diretamente na xícara.",
+      "preco": "20.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 39,
+      "categorias": [
+        3,
+        13
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 15,
+    "fields": {
+      "nome": "White bag - 250g",
+      "descricao": "Café especial de 80 a 85 pontos",
+      "preco": "29.99",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 38,
+      "categorias": [
+        3,
+        13
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 16,
+    "fields": {
+      "nome": "Black edition - 250g",
+      "descricao": "Café especial - Single Origin - 88 pontos ou mais",
+      "preco": "32.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 37,
+      "categorias": [
+        3,
+        13
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 17,
+    "fields": {
+      "nome": "Pure Black (Double Shot)",
+      "descricao": "O Espresso. Duplo. 18g de café em 36ml de água. (só café especial) (36 ml)",
+      "preco": "7.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 36,
+      "categorias": [
+        2,
+        3,
+        8
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 18,
+    "fields": {
+      "nome": "Refill Matcha Sachet",
+      "descricao": "Refill Matcha Sachet 30g",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        7
+      ],
+      "imagem": 35,
+      "categorias": [
+        4,
+        15
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 19,
+    "fields": {
+      "nome": "Chai Iced Latte",
+      "descricao": "Latte gelado com Chai. Um mix de especiarias como canela, erva doce, pimenta preta, cravo e anis. É algo de outro planeta. (Sem café, com leite) (330 ml)",
+      "preco": "19.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        6,
+        8
+      ],
+      "imagem": 46,
+      "categorias": [
+        1,
+        10,
+        12,
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 20,
+    "fields": {
+      "nome": "Iced Chocolate",
+      "descricao": "Bebida com leite e preparado de chocolate. Isso acontece uma vez na vida. (400 ml)",
+      "preco": "17.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        6,
+        9
+      ],
+      "imagem": 47,
+      "categorias": [
+        1,
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 21,
+    "fields": {
+      "nome": "Iced Coconut",
+      "descricao": "Dose de espresso com água de coco",
+      "preco": "16.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5,
+        6,
+        10
+      ],
+      "imagem": 48,
+      "categorias": [
+        1,
+        3,
+        12,
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 22,
+    "fields": {
+      "nome": "Muffin Tradicional",
+      "descricao": "Uma obra prima de sabor tradicional com gotas de chocolate.",
+      "preco": "6.50",
+      "quantidade": 1000,
+      "ingredientes": [
+        9
+      ],
+      "imagem": 50,
+      "categorias": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 23,
+    "fields": {
+      "nome": "Tonka Iced Latte - 400ml",
+      "descricao": "Café, leite e essência de \"baunilha amazônica\". (400 ml)",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5,
+        6,
+        11
+      ],
+      "imagem": 49,
+      "categorias": [
+        1,
+        17,
+        19
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 24,
+    "fields": {
+      "nome": "Fritz Limo - 400ml",
+      "descricao": "Contém extrato de noz de cola e cafeína natural – um estímulo inconfundível.",
+      "preco": "5.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 34,
+      "categorias": [
+        1,
+        12,
+        14
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 25,
+    "fields": {
+      "nome": "Suco Greenpeople de Laranja",
+      "descricao": "Prensado a frio, sem conservantes, aditivos quimicos ou adição de açúcar. Consulte a composição na garrafa.",
+      "preco": "5.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        12
+      ],
+      "imagem": 33,
+      "categorias": [
+        1,
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 26,
+    "fields": {
+      "nome": "Suco Greenpeople de Abacaxi e Hortelã",
+      "descricao": "Prensado a frio, sem conservantes, aditivos químicos ou adição de açúcar. Consulte a composição na garrafa.",
+      "preco": "5.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 32,
+      "categorias": [
+        1,
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 27,
+    "fields": {
+      "nome": "Suco Greenpeople Verde",
+      "descricao": "Prensado a frio, sem conservantes, aditivos quimicos ou adição de açucar. Consulte a composição na garrafa.",
+      "preco": "5.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 31,
+      "categorias": [
+        1,
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 28,
+    "fields": {
+      "nome": "Matcha Can - 30g",
+      "descricao": "Matcha Can 30g",
+      "preco": "20.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        13
+      ],
+      "imagem": 30,
+      "categorias": [
+        15
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 29,
+    "fields": {
+      "nome": "Croissant",
+      "descricao": "O croissant dos seus sonhos. Aprox. 45 g",
+      "preco": "10.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 24,
+      "categorias": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 30,
+    "fields": {
+      "nome": "Caramel muffin",
+      "descricao": "Muffin de Caramelo",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        14
+      ],
+      "imagem": 27,
+      "categorias": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 31,
+    "fields": {
+      "nome": "Kraft edition - 250g",
+      "descricao": "Café especial - Single Origin - 85 a 87 pontos",
+      "preco": "25.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 26,
+      "categorias": [
+        3,
+        13
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 32,
+    "fields": {
+      "nome": "Pain au Chocolat",
+      "descricao": "Massa folhada com recheio de chocolate. Sabor do céu. Aprox: 45 g",
+      "preco": "10.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        9
+      ],
+      "imagem": 25,
+      "categorias": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 33,
+    "fields": {
+      "nome": "Croissant com geleia",
+      "descricao": "Croissant servido com adicional de geleia de frutas vermelhas. De lamber os dedos.",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        15
+      ],
+      "imagem": 23,
+      "categorias": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 34,
+    "fields": {
+      "nome": "Golden Latte - 230ml",
+      "descricao": "Bebida de curcuma com um toque de baunilha. A preferida de Zeus e todos os deuses do Oliimpo.",
+      "preco": "10.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5,
+        6,
+        11,
+        16
+      ],
+      "imagem": 22,
+      "categorias": [
+        2,
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 35,
+    "fields": {
+      "nome": "Quiche",
+      "descricao": "Podia ser arte, mas são quiches.",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [],
+      "imagem": 21,
+      "categorias": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 36,
+    "fields": {
+      "nome": "Pão de Queijo",
+      "descricao": "O pão de queijo dos pães de queijo. Tudo de bom.",
+      "preco": "5.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        17,
+        18
+      ],
+      "imagem": 20,
+      "categorias": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 37,
+    "fields": {
+      "nome": "Tonka Latte - 230ml",
+      "descricao": "Café, leite vaporizado e essência de \"baunilha amazônica\". Bem vindo ao paraíso.",
+      "preco": "10.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5,
+        6,
+        11
+      ],
+      "imagem": 18,
+      "categorias": [
+        2,
+        12,
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 38,
+    "fields": {
+      "nome": "Matcha Vanilla Latte - 230ml",
+      "descricao": "Matcha, leite e um toque de baunilha.",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        6,
+        11,
+        13
+      ],
+      "imagem": 17,
+      "categorias": [
+        2,
+        12,
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 39,
+    "fields": {
+      "nome": "Vanilla Latte - 230ml",
+      "descricao": "Latte e Vanilla. Vício com V maiúsculo (com café especial e leite)",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5,
+        6,
+        11
+      ],
+      "imagem": 16,
+      "categorias": [
+        2,
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 40,
+    "fields": {
+      "nome": "Matcha Tonka Latte - 230ml",
+      "descricao": "Matcha, essência de \"baunilha amazônica\" e leite vaporizado. (Sem Café)",
+      "preco": "15.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        6,
+        11,
+        13
+      ],
+      "imagem": 13,
+      "categorias": []
+    }
+  },
+  {
+    "model": "core.produto",
+    "pk": 41,
+    "fields": {
+      "nome": "Drip Coffee Box Kraft",
+      "descricao": "8 sachês com 10g cada. Sachê de café Kraft moído com filtro para fazer um coado diretamente na xícara.",
+      "preco": "25.00",
+      "quantidade": 1000,
+      "ingredientes": [
+        5
+      ],
+      "imagem": 12,
+      "categorias": [
+        3,
+        13
+      ]
+    }
+  },
+  {
+    "model": "core.compra",
+    "pk": 1,
+    "fields": {
+      "usuario": 1,
+      "status": 1,
+      "data": "2024-10-09T19:40:38.548Z"
+    }
+  },
+  {
+    "model": "core.itenscompra",
+    "pk": 1,
+    "fields": {
+      "compra": 1,
+      "produto": 2,
+      "quantidade": 2,
+      "observacoes": null,
+      "preco": "3.50"
+    }
   }
-},
-{
-  "model": "uploader.image",
-  "pk": 13,
-  "fields": {
-    "attachment_key": "7f671bf3-2b19-4c7d-817f-854e89f1a177",
-    "public_id": "7ac26c2b-71d6-4735-a0e8-c6bb1869f770",
-    "file": "images/7ac26c2b-71d6-4735-a0e8-c6bb1869f770.png",
-    "description": "Matcha Tonka Latte",
-    "uploaded_on": "2024-10-09T19:40:48.564Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 14,
-  "fields": {
-    "attachment_key": "ed8014e2-b117-43a4-a3c1-1981a706d8bf",
-    "public_id": "21b448ea-5a99-4d0c-94bb-ce252f78e0e4",
-    "file": "images/21b448ea-5a99-4d0c-94bb-ce252f78e0e4.png",
-    "description": "Cold Drip V60 + Milk",
-    "uploaded_on": "2024-10-09T19:40:58.315Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 16,
-  "fields": {
-    "attachment_key": "bcc58bcf-4688-42a2-bd39-f0d3aac80db0",
-    "public_id": "b1cdcde9-1fb7-4c2f-a40c-7186e4873028",
-    "file": "images/b1cdcde9-1fb7-4c2f-a40c-7186e4873028.png",
-    "description": "Vanilla Latte",
-    "uploaded_on": "2024-10-09T19:41:24.092Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 17,
-  "fields": {
-    "attachment_key": "fbf2f148-ef05-46bf-b6ac-aa2604dbbde9",
-    "public_id": "bf2c412a-bdc0-4157-867a-fb95455a43b8",
-    "file": "images/bf2c412a-bdc0-4157-867a-fb95455a43b8.png",
-    "description": "Matcha Vanilla Latte",
-    "uploaded_on": "2024-10-09T19:41:42.235Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 18,
-  "fields": {
-    "attachment_key": "1afb80f9-9963-4d4a-9673-35e3258cf35b",
-    "public_id": "14cbf9db-f99d-4594-9070-67a3e9fca9bd",
-    "file": "images/14cbf9db-f99d-4594-9070-67a3e9fca9bd.png",
-    "description": "Tonka Latte",
-    "uploaded_on": "2024-10-09T19:41:58.411Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 19,
-  "fields": {
-    "attachment_key": "47b9434c-7436-43f8-89ea-167a1b37cd68",
-    "public_id": "06f34cbf-5810-4ac4-b426-e7d37c0642e9",
-    "file": "images/06f34cbf-5810-4ac4-b426-e7d37c0642e9.png",
-    "description": "Cold Drip V60",
-    "uploaded_on": "2024-10-09T19:42:09.995Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 20,
-  "fields": {
-    "attachment_key": "4cc7a3a2-238a-4fc5-8234-2c47e6779257",
-    "public_id": "28227120-f5ee-4349-aebc-a8f6d053faec",
-    "file": "images/28227120-f5ee-4349-aebc-a8f6d053faec.png",
-    "description": "Pão de Queijo",
-    "uploaded_on": "2024-10-09T19:42:20.235Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 21,
-  "fields": {
-    "attachment_key": "295f4c6c-f6e7-4755-85b3-3d177623e845",
-    "public_id": "e18f83a3-c159-469e-a3c1-d8ed4c459f2b",
-    "file": "images/e18f83a3-c159-469e-a3c1-d8ed4c459f2b.png",
-    "description": "Quiche",
-    "uploaded_on": "2024-10-09T19:42:33.283Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 22,
-  "fields": {
-    "attachment_key": "e485dc77-f324-4417-84c2-299e1bfa0dac",
-    "public_id": "87585b32-cef1-4ac8-b7d8-bf19d58c66cf",
-    "file": "images/87585b32-cef1-4ac8-b7d8-bf19d58c66cf.png",
-    "description": "Golden Latte",
-    "uploaded_on": "2024-10-09T19:42:43.715Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 23,
-  "fields": {
-    "attachment_key": "9cc4a5ca-e450-4335-a0bd-6fb8234e4ed5",
-    "public_id": "2be871a9-41ac-4a37-962b-3b0b3919cdd5",
-    "file": "images/2be871a9-41ac-4a37-962b-3b0b3919cdd5.png",
-    "description": "Croissant com geleia",
-    "uploaded_on": "2024-10-09T19:42:53.355Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 24,
-  "fields": {
-    "attachment_key": "f7c704c0-525e-47d7-ad5c-21513c10cb2a",
-    "public_id": "49b49db7-f6b1-44d4-8a08-c69ecc8eb25c",
-    "file": "images/49b49db7-f6b1-44d4-8a08-c69ecc8eb25c.png",
-    "description": "Cappuccino",
-    "uploaded_on": "2024-10-09T19:43:02.851Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 25,
-  "fields": {
-    "attachment_key": "134e7c9f-4e8d-4d14-92cd-9a7d14e1dd9c",
-    "public_id": "59d078ee-7f36-4b92-baf7-eae8cd86f489",
-    "file": "images/59d078ee-7f36-4b92-baf7-eae8cd86f489.png",
-    "description": "Pain au Chocolat",
-    "uploaded_on": "2024-10-09T19:43:14.587Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 26,
-  "fields": {
-    "attachment_key": "33685c53-5205-4b77-8c5b-17706e74e9e1",
-    "public_id": "21f29cf8-7333-4f88-bdd2-f467800b27de",
-    "file": "images/21f29cf8-7333-4f88-bdd2-f467800b27de.png",
-    "description": "Kraft edition - 250g",
-    "uploaded_on": "2024-10-09T19:43:27.211Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 27,
-  "fields": {
-    "attachment_key": "443db267-42a1-4297-aa89-cdf5b8c9d497",
-    "public_id": "23a44650-2480-4950-ad0d-63bf4c54660a",
-    "file": "images/23a44650-2480-4950-ad0d-63bf4c54660a.png",
-    "description": "Caramel muffin",
-    "uploaded_on": "2024-10-09T19:43:37.370Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 28,
-  "fields": {
-    "attachment_key": "c5470ac0-f91c-4706-a1d7-b8a9b3697d21",
-    "public_id": "07405392-5e19-4e87-a3cd-7419466c9105",
-    "file": "images/07405392-5e19-4e87-a3cd-7419466c9105.png",
-    "description": "Croissant",
-    "uploaded_on": "2024-10-09T19:43:52.195Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 29,
-  "fields": {
-    "attachment_key": "7d5fbe12-fad5-42e8-9c68-0c0ae4ec59f3",
-    "public_id": "8055c9ee-412c-438b-8498-3731c71cbab5",
-    "file": "images/8055c9ee-412c-438b-8498-3731c71cbab5.png",
-    "description": "Americano",
-    "uploaded_on": "2024-10-09T19:44:28.379Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 30,
-  "fields": {
-    "attachment_key": "5adb5f58-d72e-4161-9719-ee1a58c9d812",
-    "public_id": "b4ef6308-57a5-4493-8e75-fbbe11f5d192",
-    "file": "images/b4ef6308-57a5-4493-8e75-fbbe11f5d192.png",
-    "description": "Matcha Can - 30g",
-    "uploaded_on": "2024-10-09T19:44:41.203Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 31,
-  "fields": {
-    "attachment_key": "ac1e0233-8afb-4b7a-b518-a0036f8176f8",
-    "public_id": "98e57274-7a07-4215-a1d6-0ece45397c65",
-    "file": "images/98e57274-7a07-4215-a1d6-0ece45397c65.png",
-    "description": "Suco Greenpeople Verde",
-    "uploaded_on": "2024-10-09T19:44:52.619Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 32,
-  "fields": {
-    "attachment_key": "a8a3da74-d642-49d3-ab83-ffb9407e09ef",
-    "public_id": "55ca7a35-ecba-4d2c-b20a-a1267990f2bc",
-    "file": "images/55ca7a35-ecba-4d2c-b20a-a1267990f2bc.png",
-    "description": "Suco Greenpeople de Abacaxi e Hortelã",
-    "uploaded_on": "2024-10-09T19:45:05.452Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 33,
-  "fields": {
-    "attachment_key": "b94831e1-d1a2-4217-90bf-c4043cadd35d",
-    "public_id": "f32476f1-5e26-4757-ae22-1743b4226396",
-    "file": "images/f32476f1-5e26-4757-ae22-1743b4226396.png",
-    "description": "Suco Greenpeople de Laranja",
-    "uploaded_on": "2024-10-09T19:45:16.883Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 34,
-  "fields": {
-    "attachment_key": "a7f01d7a-faf8-4fbf-aa66-d23ea9b45886",
-    "public_id": "a988fc67-96a2-4f7f-96ef-0e141660a630",
-    "file": "images/a988fc67-96a2-4f7f-96ef-0e141660a630.png",
-    "description": "Fritz Limo",
-    "uploaded_on": "2024-10-09T19:45:29.147Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 35,
-  "fields": {
-    "attachment_key": "e04b661f-6d9f-415f-b13c-c5785ea058ee",
-    "public_id": "3acc4317-111b-40ff-a3de-ab887b01cf70",
-    "file": "images/3acc4317-111b-40ff-a3de-ab887b01cf70.png",
-    "description": "Refill Matcha Sachet - 30g",
-    "uploaded_on": "2024-10-09T19:45:46.443Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 36,
-  "fields": {
-    "attachment_key": "418bccb8-d02b-4662-a03f-fad382293e56",
-    "public_id": "2a0ab23b-a4ea-4693-90de-a4f5ef37c463",
-    "file": "images/2a0ab23b-a4ea-4693-90de-a4f5ef37c463.png",
-    "description": "Pure Black (Double Shot)",
-    "uploaded_on": "2024-10-09T19:47:13.539Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 37,
-  "fields": {
-    "attachment_key": "5419e67c-61fb-484f-807b-2d65c88393ae",
-    "public_id": "50c909a2-2b38-4e9a-8106-f66fa9275dd1",
-    "file": "images/50c909a2-2b38-4e9a-8106-f66fa9275dd1.png",
-    "description": "Black edition - 250g",
-    "uploaded_on": "2024-10-09T19:47:33.586Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 38,
-  "fields": {
-    "attachment_key": "81392954-880a-4889-be73-5a07cbd7d44a",
-    "public_id": "c4368033-c60f-462a-947d-fddeaf0a9577",
-    "file": "images/c4368033-c60f-462a-947d-fddeaf0a9577.png",
-    "description": "White Bag - 250g",
-    "uploaded_on": "2024-10-09T19:47:47.082Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 39,
-  "fields": {
-    "attachment_key": "834eb0a1-0bce-4e06-b533-b9b0b205eb02",
-    "public_id": "cf281c98-95ff-491e-944f-0327e8ee1614",
-    "file": "images/cf281c98-95ff-491e-944f-0327e8ee1614.png",
-    "description": "Drip Coffee Box White",
-    "uploaded_on": "2024-10-09T19:48:27.530Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 40,
-  "fields": {
-    "attachment_key": "122355e5-9829-4158-a8c4-d249b65315aa",
-    "public_id": "efc2f520-825f-40f4-8639-18f90a226e9e",
-    "file": "images/efc2f520-825f-40f4-8639-18f90a226e9e.png",
-    "description": "Água sem Gás",
-    "uploaded_on": "2024-10-09T19:48:51.560Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 41,
-  "fields": {
-    "attachment_key": "d25efee2-c152-467d-b1a5-1983dd4312e6",
-    "public_id": "beb5bfc1-eb39-4522-8575-e8600272f7dd",
-    "file": "images/beb5bfc1-eb39-4522-8575-e8600272f7dd.png",
-    "description": "Fritz Kola",
-    "uploaded_on": "2024-10-09T19:49:01.722Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 42,
-  "fields": {
-    "attachment_key": "3221add8-0edb-4f03-b7bc-842d67ff1f1c",
-    "public_id": "1d34507f-acd8-45fb-9d08-ae69651e5129",
-    "file": "images/1d34507f-acd8-45fb-9d08-ae69651e5129.png",
-    "description": "Água com Gás",
-    "uploaded_on": "2024-10-09T19:49:11.209Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 43,
-  "fields": {
-    "attachment_key": "4eaf5b69-6df8-44b2-ac49-24e310f2b97f",
-    "public_id": "971e1e7d-034d-4cd2-be43-0d731127b48f",
-    "file": "images/971e1e7d-034d-4cd2-be43-0d731127b48f.png",
-    "description": "Leite Vegetal Nude - 1L",
-    "uploaded_on": "2024-10-09T19:49:24.089Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 44,
-  "fields": {
-    "attachment_key": "d02bc5b2-67ab-4889-abe3-520a7fa027b5",
-    "public_id": "3635360c-e0ae-4b56-9d5b-7bece9a35ef4",
-    "file": "images/3635360c-e0ae-4b56-9d5b-7bece9a35ef4.png",
-    "description": "White Bag - 1Kg",
-    "uploaded_on": "2024-10-09T19:49:45.161Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 45,
-  "fields": {
-    "attachment_key": "83fbbb76-873c-4999-a6f4-fd9b3df2a122",
-    "public_id": "5a2e0b8c-7de7-4ad9-84ba-12c242302675",
-    "file": "images/5a2e0b8c-7de7-4ad9-84ba-12c242302675.png",
-    "description": "Chai Latte",
-    "uploaded_on": "2024-10-11T17:39:01.273Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 46,
-  "fields": {
-    "attachment_key": "62deef19-7723-47d6-9a25-f13874835ed9",
-    "public_id": "c81bdf9e-3f8b-47ac-aa7d-a2955ed3d1e6",
-    "file": "images/c81bdf9e-3f8b-47ac-aa7d-a2955ed3d1e6.png",
-    "description": "Chai Iced Latte",
-    "uploaded_on": "2024-10-14T14:12:58.949Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 47,
-  "fields": {
-    "attachment_key": "c86d08fa-f900-4ff1-8d2b-6485f17b393e",
-    "public_id": "d680e4bb-b2f5-4422-baa2-215d64acfba5",
-    "file": "images/d680e4bb-b2f5-4422-baa2-215d64acfba5.png",
-    "description": "Iced Chocolate",
-    "uploaded_on": "2024-10-14T14:16:46.758Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 48,
-  "fields": {
-    "attachment_key": "7a4704da-1db6-43c8-8441-f554a7fe51c1",
-    "public_id": "2985c2a2-6d8f-4c36-a209-84fdaaecd02e",
-    "file": "images/2985c2a2-6d8f-4c36-a209-84fdaaecd02e.png",
-    "description": "Iced Coconut",
-    "uploaded_on": "2024-10-14T14:24:06.979Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 49,
-  "fields": {
-    "attachment_key": "4aa5f2db-39d7-443f-b02d-8e0952b5e020",
-    "public_id": "94e824f3-07aa-415c-8ec3-825dc0ec9ac0",
-    "file": "images/94e824f3-07aa-415c-8ec3-825dc0ec9ac0.png",
-    "description": "Tonka Iced Latte",
-    "uploaded_on": "2024-10-14T14:27:49.606Z"
-  }
-},
-{
-  "model": "uploader.image",
-  "pk": 50,
-  "fields": {
-    "attachment_key": "a46cf29b-af8e-464a-a378-8bbc33b7e9ea",
-    "public_id": "72a44077-99bc-416b-9a6c-9baf66e5cd85",
-    "file": "images/72a44077-99bc-416b-9a6c-9baf66e5cd85.png",
-    "description": "Muffin Tradicional",
-    "uploaded_on": "2024-10-14T14:29:48.446Z"
-  }
-},
-{
-  "model": "core.user",
-  "pk": 1,
-  "fields": {
-    "password": "pbkdf2_sha256$870000$10MDUQTgRodFsnTWpuVgCc$jC9wXGeY3QhvjkSb7Ff4RLZOwcA9+KV+5khidKE1EFU=",
-    "last_login": "2024-11-11T13:56:15.403Z",
-    "is_superuser": true,
-    "passage_id": "324321544235435",
-    "email": "a@a.com",
-    "name": "Superusuário",
-    "cep": null,
-    "endereco": null,
-    "cpf": null,
-    "idade": null,
-    "telefone": null,
-    "is_active": true,
-    "is_staff": true,
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.user",
-  "pk": 3,
-  "fields": {
-    "password": "pbkdf2_sha256$870000$kUOkMZIXsPwi44nxy3hnnf$yYwWlc/LDIK60G8gA3mZ+E0ELANWDjt11JXEGxE1uVM=",
-    "last_login": "2024-10-02T19:25:14.123Z",
-    "is_superuser": false,
-    "passage_id": "MtcGIxL29xpeMv6RhC2OFqQm",
-    "email": "luisc.martinsjunior5@gmail.com",
-    "name": "Luís Carlos Martins Junior",
-    "cep": "89208-751",
-    "endereco": "Avenida Paulo Schroeder 2399",
-    "cpf": "073.944.269-47",
-    "idade": 18,
-    "telefone": "47996206490",
-    "is_active": true,
-    "is_staff": true,
-    "groups": [
-      2
-    ],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.user",
-  "pk": 4,
-  "fields": {
-    "password": "pbkdf2_sha256$870000$Xbuu969H5kIo4BBpyziPFI$vJbjIfiNOq6JouVEn7mNC5FKYClwjA5P4cZFMcrJSHk=",
-    "last_login": "2024-10-02T19:28:50.263Z",
-    "is_superuser": true,
-    "passage_id": "",
-    "email": "gerencia01@gmail.com",
-    "name": "Gerencia 01",
-    "cep": null,
-    "endereco": null,
-    "cpf": null,
-    "idade": null,
-    "telefone": null,
-    "is_active": true,
-    "is_staff": true,
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 1,
-  "fields": {
-    "descricao": "Gelada"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 2,
-  "fields": {
-    "descricao": "Quente"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 3,
-  "fields": {
-    "descricao": "Café"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 4,
-  "fields": {
-    "descricao": "Chá"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 5,
-  "fields": {
-    "descricao": "Frapê"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 6,
-  "fields": {
-    "descricao": "Frappuccino"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 7,
-  "fields": {
-    "descricao": "Gluten-Free"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 8,
-  "fields": {
-    "descricao": "Lactose-Free"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 10,
-  "fields": {
-    "descricao": "Leite"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 11,
-  "fields": {
-    "descricao": "Chai"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 12,
-  "fields": {
-    "descricao": "Bebidas"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 13,
-  "fields": {
-    "descricao": "Pó de Café"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 14,
-  "fields": {
-    "descricao": "Refrigerante"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 15,
-  "fields": {
-    "descricao": "Chá em Pó"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 16,
-  "fields": {
-    "descricao": "Puristas"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 17,
-  "fields": {
-    "descricao": "Autorais"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 18,
-  "fields": {
-    "descricao": "Comidas"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 19,
-  "fields": {
-    "descricao": "Tonka"
-  }
-},
-{
-  "model": "core.categoria",
-  "pk": 20,
-  "fields": {
-    "descricao": "Suco"
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 3,
-  "fields": {
-    "descricao": "Banana",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 5,
-  "fields": {
-    "descricao": "Café",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 6,
-  "fields": {
-    "descricao": "Leite",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 7,
-  "fields": {
-    "descricao": "Chá verde",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 8,
-  "fields": {
-    "descricao": "Chai",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 9,
-  "fields": {
-    "descricao": "Chocolate",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 10,
-  "fields": {
-    "descricao": "Coco",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 11,
-  "fields": {
-    "descricao": "Essência de Baunilha",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 12,
-  "fields": {
-    "descricao": "Laranja",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 13,
-  "fields": {
-    "descricao": "Matcha",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 14,
-  "fields": {
-    "descricao": "Caramelo",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 15,
-  "fields": {
-    "descricao": "Geleia de Frutas Vermelhas",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 16,
-  "fields": {
-    "descricao": "Curcuma",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 17,
-  "fields": {
-    "descricao": "Queijo",
-    "status": 1
-  }
-},
-{
-  "model": "core.ingrediente",
-  "pk": 18,
-  "fields": {
-    "descricao": "Polvilho",
-    "status": 1
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 2,
-  "fields": {
-    "nome": "Hot Drip",
-    "descricao": "Café coado. O método perfeito para apreciar um bom café especial.",
-    "preco": "3.50",
-    "quantidade": 20,
-    "imagemDoProduto": 29,
-    "categoria": [
-      2,
-      3,
-      12
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 3,
-  "fields": {
-    "nome": "Pure Black Double Shot - 36ml",
-    "descricao": "O Espresso duplo, 18g de café em 36ml de água.",
-    "preco": "7.99",
-    "quantidade": 1000,
-    "imagemDoProduto": 36,
-    "categoria": [
-      2,
-      3,
-      12
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 4,
-  "fields": {
-    "nome": "Americano - 160ml",
-    "descricao": "Um Pure Black diluído em 120ml de água. (café especial)",
-    "preco": "10.99",
-    "quantidade": 1000,
-    "imagemDoProduto": 29,
-    "categoria": [
-      2,
-      3,
-      12
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 5,
-  "fields": {
-    "nome": "Cappuccino - 230ml",
-    "descricao": "Cappuccino italiano: Leite vaporizado em um single shot de espresso (9g de café)",
-    "preco": "10.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 24,
-    "categoria": [
-      2,
-      3,
-      12
-    ],
-    "ingredientes": [
-      5,
-      6
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 6,
-  "fields": {
-    "nome": "Chai Latte - 230ml",
-    "descricao": "Chai e leite vaporizado. Mix de canela, gengibre, erva-doce, pimenta preta, cravo e anis.",
-    "preco": "10.99",
-    "quantidade": 1000,
-    "imagemDoProduto": 45,
-    "categoria": [
-      2,
-      11,
-      12
-    ],
-    "ingredientes": [
-      6
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 7,
-  "fields": {
-    "nome": "Cold Drip",
-    "descricao": "Coado gelado, com pedras de gelo (400 ml)",
-    "preco": "4.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 19,
-    "categoria": [
-      1,
-      3,
-      7,
-      8,
-      12
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 8,
-  "fields": {
-    "nome": "Cold Drip + Milk - (400 ml)",
-    "descricao": "O coado perfeito com um toque de leite",
-    "preco": "6.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 14,
-    "categoria": [
-      1,
-      3,
-      10,
-      12
-    ],
-    "ingredientes": [
-      5,
-      6
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 9,
-  "fields": {
-    "nome": "White Bag - 1Kg",
-    "descricao": "Café especial - Blend - 80 a 85 pontos",
-    "preco": "59.99",
-    "quantidade": 1000,
-    "imagemDoProduto": 44,
-    "categoria": [
-      13
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 10,
-  "fields": {
-    "nome": "Nude Edição Barista",
-    "descricao": "Leite Vegetal Nude",
-    "preco": "20.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 43,
-    "categoria": [
-      7,
-      8
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 11,
-  "fields": {
-    "nome": "Água com Gás",
-    "descricao": "Água Mineral com Gás",
-    "preco": "5.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 42,
-    "categoria": [
-      12
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 12,
-  "fields": {
-    "nome": "Fritz Kola",
-    "descricao": "Contém extrato de noz de cola e cafeína natural – um estímulo inconfundível.Vegano.",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 41,
-    "categoria": [
-      1,
-      12,
-      14
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 13,
-  "fields": {
-    "nome": "Água sem Gás",
-    "descricao": "Água Mineral sem Gás",
-    "preco": "5.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 40,
-    "categoria": [
-      12
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 14,
-  "fields": {
-    "nome": "Drip Coffee Box White",
-    "descricao": "8 sachês com 10g cada. Sachê de café White moído com filtro para fazer um coado diretamente na xícara.",
-    "preco": "20.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 39,
-    "categoria": [
-      3,
-      13
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 15,
-  "fields": {
-    "nome": "White bag - 250g",
-    "descricao": "Café especial de 80 a 85 pontos",
-    "preco": "29.99",
-    "quantidade": 1000,
-    "imagemDoProduto": 38,
-    "categoria": [
-      3,
-      13
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 16,
-  "fields": {
-    "nome": "Black edition - 250g",
-    "descricao": "Café especial - Single Origin - 88 pontos ou mais",
-    "preco": "32.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 37,
-    "categoria": [
-      3,
-      13
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 17,
-  "fields": {
-    "nome": "Pure Black (Double Shot)",
-    "descricao": "O Espresso. Duplo. 18g de café em 36ml de água. (só café especial) (36 ml)",
-    "preco": "7.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 36,
-    "categoria": [
-      2,
-      3,
-      8
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 18,
-  "fields": {
-    "nome": "Refill Matcha Sachet",
-    "descricao": "Refill Matcha Sachet 30g",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 35,
-    "categoria": [
-      4,
-      15
-    ],
-    "ingredientes": [
-      7
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 19,
-  "fields": {
-    "nome": "Chai Iced Latte",
-    "descricao": "Latte gelado com Chai. Um mix de especiarias como canela, erva doce, pimenta preta, cravo e anis. É algo de outro planeta. (Sem café, com leite) (330 ml)",
-    "preco": "19.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 46,
-    "categoria": [
-      1,
-      10,
-      12,
-      16
-    ],
-    "ingredientes": [
-      6,
-      8
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 20,
-  "fields": {
-    "nome": "Iced Chocolate",
-    "descricao": "Bebida com leite e preparado de chocolate. Isso acontece uma vez na vida. (400 ml)",
-    "preco": "17.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 47,
-    "categoria": [
-      1,
-      16
-    ],
-    "ingredientes": [
-      6,
-      9
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 21,
-  "fields": {
-    "nome": "Iced Coconut",
-    "descricao": "Dose de espresso com água de coco",
-    "preco": "16.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 48,
-    "categoria": [
-      1,
-      3,
-      12,
-      17
-    ],
-    "ingredientes": [
-      5,
-      6,
-      10
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 22,
-  "fields": {
-    "nome": "Muffin Tradicional",
-    "descricao": "Uma obra prima de sabor tradicional com gotas de chocolate.",
-    "preco": "6.50",
-    "quantidade": 1000,
-    "imagemDoProduto": 50,
-    "categoria": [
-      18
-    ],
-    "ingredientes": [
-      9
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 23,
-  "fields": {
-    "nome": "Tonka Iced Latte - 400ml",
-    "descricao": "Café, leite e essência de \"baunilha amazônica\". (400 ml)",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 49,
-    "categoria": [
-      1,
-      17,
-      19
-    ],
-    "ingredientes": [
-      5,
-      6,
-      11
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 24,
-  "fields": {
-    "nome": "Fritz Limo - 400ml",
-    "descricao": "Contém extrato de noz de cola e cafeína natural – um estímulo inconfundível.",
-    "preco": "5.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 34,
-    "categoria": [
-      1,
-      12,
-      14
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 25,
-  "fields": {
-    "nome": "Suco Greenpeople de Laranja",
-    "descricao": "Prensado a frio, sem conservantes, aditivos quimicos ou adição de açúcar. Consulte a composição na garrafa.",
-    "preco": "5.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 33,
-    "categoria": [
-      1,
-      20
-    ],
-    "ingredientes": [
-      12
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 26,
-  "fields": {
-    "nome": "Suco Greenpeople de Abacaxi e Hortelã",
-    "descricao": "Prensado a frio, sem conservantes, aditivos químicos ou adição de açúcar. Consulte a composição na garrafa.",
-    "preco": "5.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 32,
-    "categoria": [
-      1,
-      20
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 27,
-  "fields": {
-    "nome": "Suco Greenpeople Verde",
-    "descricao": "Prensado a frio, sem conservantes, aditivos quimicos ou adição de açucar. Consulte a composição na garrafa.",
-    "preco": "5.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 31,
-    "categoria": [
-      1,
-      20
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 28,
-  "fields": {
-    "nome": "Matcha Can - 30g",
-    "descricao": "Matcha Can 30g",
-    "preco": "20.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 30,
-    "categoria": [
-      15
-    ],
-    "ingredientes": [
-      13
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 29,
-  "fields": {
-    "nome": "Croissant",
-    "descricao": "O croissant dos seus sonhos. Aprox. 45 g",
-    "preco": "10.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 24,
-    "categoria": [
-      18
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 30,
-  "fields": {
-    "nome": "Caramel muffin",
-    "descricao": "Muffin de Caramelo",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 27,
-    "categoria": [
-      18
-    ],
-    "ingredientes": [
-      14
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 31,
-  "fields": {
-    "nome": "Kraft edition - 250g",
-    "descricao": "Café especial - Single Origin - 85 a 87 pontos",
-    "preco": "25.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 26,
-    "categoria": [
-      3,
-      13
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 32,
-  "fields": {
-    "nome": "Pain au Chocolat",
-    "descricao": "Massa folhada com recheio de chocolate. Sabor do céu. Aprox: 45 g",
-    "preco": "10.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 25,
-    "categoria": [
-      18
-    ],
-    "ingredientes": [
-      9
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 33,
-  "fields": {
-    "nome": "Croissant com geleia",
-    "descricao": "Croissant servido com adicional de geleia de frutas vermelhas. De lamber os dedos.",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 23,
-    "categoria": [
-      18
-    ],
-    "ingredientes": [
-      15
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 34,
-  "fields": {
-    "nome": "Golden Latte - 230ml",
-    "descricao": "Bebida de curcuma com um toque de baunilha. A preferida de Zeus e todos os deuses do Oliimpo.",
-    "preco": "10.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 22,
-    "categoria": [
-      2,
-      17
-    ],
-    "ingredientes": [
-      5,
-      6,
-      11,
-      16
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 35,
-  "fields": {
-    "nome": "Quiche",
-    "descricao": "Podia ser arte, mas são quiches.",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 21,
-    "categoria": [
-      18
-    ],
-    "ingredientes": []
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 36,
-  "fields": {
-    "nome": "Pão de Queijo",
-    "descricao": "O pão de queijo dos pães de queijo. Tudo de bom.",
-    "preco": "5.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 20,
-    "categoria": [
-      18
-    ],
-    "ingredientes": [
-      17,
-      18
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 37,
-  "fields": {
-    "nome": "Tonka Latte - 230ml",
-    "descricao": "Café, leite vaporizado e essência de \"baunilha amazônica\". Bem vindo ao paraíso.",
-    "preco": "10.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 18,
-    "categoria": [
-      2,
-      12,
-      17
-    ],
-    "ingredientes": [
-      5,
-      6,
-      11
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 38,
-  "fields": {
-    "nome": "Matcha Vanilla Latte - 230ml",
-    "descricao": "Matcha, leite e um toque de baunilha.",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 17,
-    "categoria": [
-      2,
-      12,
-      17
-    ],
-    "ingredientes": [
-      6,
-      11,
-      13
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 39,
-  "fields": {
-    "nome": "Vanilla Latte - 230ml",
-    "descricao": "Latte e Vanilla. Vício com V maiúsculo (com café especial e leite)",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 16,
-    "categoria": [
-      2,
-      17
-    ],
-    "ingredientes": [
-      5,
-      6,
-      11
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 40,
-  "fields": {
-    "nome": "Matcha Tonka Latte - 230ml",
-    "descricao": "Matcha, essência de \"baunilha amazônica\" e leite vaporizado. (Sem Café)",
-    "preco": "15.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 13,
-    "categoria": [],
-    "ingredientes": [
-      6,
-      11,
-      13
-    ]
-  }
-},
-{
-  "model": "core.produto",
-  "pk": 41,
-  "fields": {
-    "nome": "Drip Coffee Box Kraft",
-    "descricao": "8 sachês com 10g cada. Sachê de café Kraft moído com filtro para fazer um coado diretamente na xícara.",
-    "preco": "25.00",
-    "quantidade": 1000,
-    "imagemDoProduto": 12,
-    "categoria": [
-      3,
-      13
-    ],
-    "ingredientes": [
-      5
-    ]
-  }
-},
-{
-  "model": "core.compra",
-  "pk": 1,
-  "fields": {
-    "usuario": 1,
-    "status": 1
-  }
-},
-{
-  "model": "core.itenscompra",
-  "pk": 1,
-  "fields": {
-    "compra": 1,
-    "produto": 2,
-    "quantidade": 2,
-    "observacoes": null
-  }
-}
 ]
