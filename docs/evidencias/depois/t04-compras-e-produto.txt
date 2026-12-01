@@ -1,0 +1,168 @@
+# T04 - compra do usuario autenticado e upload de imagem do produto
+# produtos usados: 2 (Hot Drip, R$ 3.50) e 3 (Pure Black Double Shot - 36ml, R$ 7.99)
+
+### 1. POST /api/compras/ so com itens (sem usuario no corpo) -> 201
+POST /api/compras/  {"itens": [{"produto": 2, "quantidade": 2}, {"produto": 3, "quantidade": 1}]}
+HTTP 201
+{
+  "id": 1,
+  "usuario": "alice@coff.com",
+  "status": "Carrinho",
+  "data": "2026-11-30T23:47:42.450147-03:00",
+  "total": "14.99",
+  "itens": [
+    {
+      "id": 1,
+      "produto": 2,
+      "produto_nome": "Hot Drip",
+      "quantidade": 2,
+      "preco": "3.50",
+      "total": "7.00",
+      "observacoes": null
+    },
+    {
+      "id": 2,
+      "produto": 3,
+      "produto_nome": "Pure Black Double Shot - 36ml",
+      "quantidade": 1,
+      "preco": "7.99",
+      "total": "7.99",
+      "observacoes": null
+    }
+  ]
+}
+
+### 2. PUT troca a lista de itens inteira
+PUT /api/compras/1/  {"itens": [{"produto": 3, "quantidade": 5}]}
+HTTP 200
+{
+  "id": 1,
+  "usuario": "alice@coff.com",
+  "status": "Carrinho",
+  "data": "2026-11-30T23:47:42.450147-03:00",
+  "total": "39.95",
+  "itens": [
+    {
+      "id": 3,
+      "produto": 3,
+      "produto_nome": "Pure Black Double Shot - 36ml",
+      "quantidade": 5,
+      "preco": "7.99",
+      "total": "39.95",
+      "observacoes": null
+    }
+  ]
+}
+
+### 3. PUT sem itens -> 400
+PUT /api/compras/1/  {}
+HTTP 400
+{
+  "itens": [
+    "Este campo é obrigatório."
+  ]
+}
+
+### 4. Bob nao ve a compra da Alice -> 404
+GET /api/compras/1/
+HTTP 404
+{
+  "detail": "No Compra matches the given query."
+}
+
+### 5. Bob nao altera a compra da Alice -> 404
+PUT /api/compras/1/  {"itens": [{"produto": 2, "quantidade": 1}]}
+HTTP 404
+{
+  "detail": "No Compra matches the given query."
+}
+
+### 6. Lista da Bob nao inclui compras da Alice
+GET /api/compras/
+HTTP 200
+{
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "results": []
+}
+
+### 7. Lista da Alice (resumo)
+GET /api/compras/
+HTTP 200
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "usuario": "alice@coff.com",
+      "status": "Carrinho",
+      "data": "2026-11-30T23:47:42.450147-03:00",
+      "total": "39.95",
+      "quantidade_itens": 1
+    }
+  ]
+}
+
+### 8. Sem token -> 401
+GET /api/compras/
+HTTP 401
+{
+  "detail": "As credenciais de autenticação não foram fornecidas."
+}
+
+
+# Upload de imagem do produto (2 passos)
+
+### 9. POST /api/media/images/ (multipart) -> attachment_key
+POST /api/media/images/
+HTTP 201
+{
+  "attachment_key": "094de7ff-d13e-4044-8658-3cbc04fd278d",
+  "description": "Cafe teste",
+  "uploaded_on": "2026-11-30T23:47:42.864615-03:00",
+  "url": "http://127.0.0.1:19003/media/images/766f4833-2f56-40cd-994a-54b0ff44f60c.png"
+}
+
+### 10. POST /api/produtos/ com imagem_attachment_key
+POST /api/produtos/  {"nome": "Cafe Novo", "descricao": "teste", "preco": "9.90", "quantidade": 5, "imagem_attachment_key": "094de7ff-d13e-4044-8658-3cbc04fd278d"}
+HTTP 201
+{
+  "id": 42,
+  "imagem": {
+    "url": "http://127.0.0.1:19003/media/images/766f4833-2f56-40cd-994a-54b0ff44f60c.png",
+    "description": "Cafe teste",
+    "uploaded_on": "2026-11-30T23:47:42.864615-03:00"
+  },
+  "nome": "Cafe Novo",
+  "descricao": "teste",
+  "preco": "9.90",
+  "quantidade": 5,
+  "categorias": [],
+  "ingredientes": []
+}
+
+### 11. attachment_key inexistente -> 400
+POST /api/produtos/  {"nome": "Outro", "descricao": "x", "preco": "1.00", "imagem_attachment_key": "00000000-0000-0000-0000-000000000000"}
+HTTP 400
+{
+  "imagem_attachment_key": [
+    "Objeto com attachment_key=00000000-0000-0000-0000-000000000000 não existe."
+  ]
+}
+
+### 12. PATCH com imagem_attachment_key null remove a imagem
+PATCH /api/produtos/42/  {"imagem_attachment_key": null}
+HTTP 200
+{
+  "id": 42,
+  "imagem": null,
+  "nome": "Cafe Novo",
+  "descricao": "teste",
+  "preco": "9.90",
+  "quantidade": 5,
+  "categorias": [],
+  "ingredientes": []
+}

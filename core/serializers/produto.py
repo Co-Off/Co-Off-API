@@ -11,6 +11,7 @@ class ProdutoSerializer(ModelSerializer):
         queryset=Image.objects.all(),
         slug_field="attachment_key",
         required=False,
+        allow_null=True,
         write_only=True,
     )
     imagem = ImageSerializer(required=False, read_only=True)
