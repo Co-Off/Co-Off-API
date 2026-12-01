@@ -1,0 +1,188 @@
+# T05 - regra de negocio: finalizar compra e relatorio de vendas
+# Estoque inicial -> Hot Drip: 5 em estoque | Pure Black Double Shot - 36ml: 2 em estoque
+
+### 1. Compra com 2 cafes e 3 bolos (so ha 2 bolos)
+POST /api/compras/  {"itens": [{"produto": 2, "quantidade": 2}, {"produto": 3, "quantidade": 3}]}
+HTTP 201
+{
+  "id": 1,
+  "usuario": "ana@coff.com",
+  "status": "Carrinho",
+  "data": "2026-11-30T23:56:40.282537-03:00",
+  "total": "30.97",
+  "itens": [
+    {
+      "id": 1,
+      "produto": 2,
+      "produto_nome": "Hot Drip",
+      "quantidade": 2,
+      "preco": "3.50",
+      "total": "7.00",
+      "observacoes": null
+    },
+    {
+      "id": 2,
+      "produto": 3,
+      "produto_nome": "Pure Black Double Shot - 36ml",
+      "quantidade": 3,
+      "preco": "7.99",
+      "total": "23.97",
+      "observacoes": null
+    }
+  ]
+}
+
+### 2. Finalizar sem estoque suficiente -> 400, nada muda
+POST /api/compras/1/finalizar/
+HTTP 400
+{
+  "detail": "Estoque insuficiente",
+  "produto": "Pure Black Double Shot - 36ml",
+  "disponivel": 2,
+  "solicitado": 3
+}
+
+# Estoque depois da tentativa -> Hot Drip: 5 em estoque | Pure Black Double Shot - 36ml: 2 em estoque  (inalterado)
+
+### 3. Ajusta a quantidade de bolos para 2
+PUT /api/compras/1/  {"itens": [{"produto": 2, "quantidade": 2}, {"produto": 3, "quantidade": 2}]}
+HTTP 200
+{
+  "id": 1,
+  "usuario": "ana@coff.com",
+  "status": "Carrinho",
+  "data": "2026-11-30T23:56:40.282537-03:00",
+  "total": "22.98",
+  "itens": [
+    {
+      "id": 3,
+      "produto": 2,
+      "produto_nome": "Hot Drip",
+      "quantidade": 2,
+      "preco": "3.50",
+      "total": "7.00",
+      "observacoes": null
+    },
+    {
+      "id": 4,
+      "produto": 3,
+      "produto_nome": "Pure Black Double Shot - 36ml",
+      "quantidade": 2,
+      "preco": "7.99",
+      "total": "15.98",
+      "observacoes": null
+    }
+  ]
+}
+
+### 4. Finalizar com estoque suficiente -> 200
+POST /api/compras/1/finalizar/
+HTTP 200
+{
+  "detail": "Compra finalizada",
+  "compra": {
+    "id": 1,
+    "usuario": "ana@coff.com",
+    "status": "Realizado",
+    "data": "2026-11-30T23:56:40.282537-03:00",
+    "total": "22.98",
+    "itens": [
+      {
+        "id": 3,
+        "produto": 2,
+        "produto_nome": "Hot Drip",
+        "quantidade": 2,
+        "preco": "3.50",
+        "total": "7.00",
+        "observacoes": null
+      },
+      {
+        "id": 4,
+        "produto": 3,
+        "produto_nome": "Pure Black Double Shot - 36ml",
+        "quantidade": 2,
+        "preco": "7.99",
+        "total": "15.98",
+        "observacoes": null
+      }
+    ]
+  }
+}
+
+# Estoque depois de finalizar -> Hot Drip: 3 em estoque | Pure Black Double Shot - 36ml: 0 em estoque
+
+### 5. Finalizar de novo -> 400
+POST /api/compras/1/finalizar/
+HTTP 400
+{
+  "detail": "Compra já finalizada."
+}
+
+### 6. Editar compra finalizada -> 400
+PUT /api/compras/1/  {"itens": [{"produto": 2, "quantidade": 1}]}
+HTTP 400
+{
+  "detail": "Só é possível alterar ou excluir uma compra que ainda está no carrinho."
+}
+
+### 7. Apagar compra finalizada -> 400
+DELETE /api/compras/1/
+HTTP 400
+{
+  "detail": "Só é possível alterar ou excluir uma compra que ainda está no carrinho."
+}
+
+### 8. Item com quantidade 0 -> 400
+POST /api/compras/  {"itens": [{"produto": 2, "quantidade": 0}]}
+HTTP 400
+{
+  "itens": [
+    {
+      "quantidade": [
+        "A quantidade deve ser de pelo menos 1."
+      ]
+    }
+  ]
+}
+
+### 9. Mesmo produto duas vezes -> 400
+POST /api/compras/  {"itens": [{"produto": 2, "quantidade": 1}, {"produto": 2, "quantidade": 1}]}
+HTTP 400
+{
+  "itens": [
+    "Um mesmo produto não pode aparecer duas vezes na compra; some as quantidades."
+  ]
+}
+
+### 10. Produto com ingrediente em falta -> 400
+POST /api/compras/  {"itens": [{"produto": 42, "quantidade": 1}]}
+HTTP 400
+{
+  "itens": [
+    {
+      "produto": [
+        "O produto \"Latte (teste)\" está indisponível: o ingrediente \"Leite (teste)\" está em falta."
+      ]
+    }
+  ]
+}
+
+### 11. Relatorio de vendas do mes (Ana)
+GET /api/compras/relatorio_vendas_mes/
+HTTP 200
+{
+  "status": "Relatório de vendas deste mês",
+  "mes": "11/2026",
+  "total_vendas": "22.98",
+  "quantidade_vendas": 1
+}
+
+### 12. Relatorio do Beto (sem vendas)
+GET /api/compras/relatorio_vendas_mes/
+HTTP 200
+{
+  "status": "Relatório de vendas deste mês",
+  "mes": "11/2026",
+  "total_vendas": "0.00",
+  "quantidade_vendas": 0
+}
