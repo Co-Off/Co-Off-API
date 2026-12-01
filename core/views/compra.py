@@ -3,13 +3,17 @@ from decimal import Decimal
 from django.db import transaction
 from django.db.models import DecimalField, ExpressionWrapper, F, Sum
 from django.utils import timezone
+from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
+from rest_framework.filters import OrderingFilter
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
+from core.filters import CompraFilter
 from core.models import Compra, ItensCompra, Produto
 from core.serializers import (
     CompraSerializer,
@@ -31,9 +35,25 @@ class EstoqueInsuficiente(Exception):
         }
 
 
+@extend_schema_view(
+    list=extend_schema(
+        description=(
+            "Lista as compras do usuário autenticado (o administrador vê todas).\n\n"
+            "- `status`: 1 Carrinho, 2 Realizado, 3 Pago, 4 Entregue.\n"
+            "- `data_inicio` e `data_fim`: intervalo de datas (AAAA-MM-DD, inclusive).\n"
+            "- `ordering`: `data`, `status` ou `id`; prefixe com `-` para ordem decrescente.\n"
+            "- `page` (padrão 1) e `page_size` (padrão 10, máximo 100).\n\n"
+            "Exemplo: `?status=2&data_inicio=2026-11-01&ordering=-data`"
+        )
+    )
+)
 class CompraViewSet(ModelViewSet):
     queryset = Compra.objects.all()
     permission_classes = [IsAuthenticated]
+    filter_backends = (DjangoFilterBackend, OrderingFilter)
+    filterset_class = CompraFilter
+    ordering_fields = ("data", "status", "id")
+    ordering = ("-data", "-id")
 
     def get_queryset(self):
         # Usuário comum só enxerga as próprias compras; administrador enxerga todas.

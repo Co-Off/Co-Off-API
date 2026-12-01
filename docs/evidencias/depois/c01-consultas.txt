@@ -1,0 +1,181 @@
+# C01 - consultas: filtro, busca, ordenacao e paginacao
+# Catalogo: 40 produtos, 19 categorias, 15 ingredientes
+
+
+## Paginacao
+
+### GET /api/produtos/
+HTTP 200
+page=1 page_size=10 total_pages=4 itens_na_pagina=10
+  - Americano - 160ml - R$ 10.99
+  - Black edition - 250g - R$ 32.00
+  - Cappuccino - 230ml - R$ 10.00
+  - Caramel muffin - R$ 15.00
+  - Chai Iced Latte - R$ 19.00
+  - Chai Latte - 230ml - R$ 10.99
+  - Cold Drip - R$ 4.00
+  - Cold Drip + Milk - (400 ml) - R$ 6.00
+  - Croissant - R$ 10.00
+  - Croissant com geleia - R$ 15.00
+
+### GET /api/produtos/?page_size=5
+HTTP 200
+page=1 page_size=5 total_pages=8 itens_na_pagina=5
+  - Americano - 160ml - R$ 10.99
+  - Black edition - 250g - R$ 32.00
+  - Cappuccino - 230ml - R$ 10.00
+  - Caramel muffin - R$ 15.00
+  - Chai Iced Latte - R$ 19.00
+
+### GET /api/produtos/?page=2&page_size=5
+HTTP 200
+page=2 page_size=5 total_pages=8 itens_na_pagina=5
+  - Chai Latte - 230ml - R$ 10.99
+  - Cold Drip - R$ 4.00
+  - Cold Drip + Milk - (400 ml) - R$ 6.00
+  - Croissant - R$ 10.00
+  - Croissant com geleia - R$ 15.00
+
+### GET /api/produtos/?page=999
+HTTP 200
+page=999 page_size=10 total_pages=4 itens_na_pagina=0
+
+### GET /api/produtos/?page=0
+HTTP 400
+{"page": "O valor deve ser maior ou igual a 1."}
+
+### GET /api/produtos/?page_size=400
+HTTP 400
+{"page_size": "O valor máximo é 100."}
+
+### GET /api/produtos/?page=abc
+HTTP 400
+{"page": "Informe um número inteiro."}
+
+
+## Busca e ordenacao
+
+### GET /api/produtos/?search=cold
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=2
+  - Cold Drip - R$ 4.00
+  - Cold Drip + Milk - (400 ml) - R$ 6.00
+
+### GET /api/produtos/?ordering=preco&page_size=5
+HTTP 200
+page=1 page_size=5 total_pages=8 itens_na_pagina=5
+  - Hot Drip - R$ 3.50
+  - Cold Drip - R$ 4.00
+  - Água com Gás - R$ 5.00
+  - Água sem Gás - R$ 5.00
+  - Fritz Limo - 400ml - R$ 5.00
+
+### GET /api/produtos/?ordering=-preco&page_size=5
+HTTP 200
+page=1 page_size=5 total_pages=8 itens_na_pagina=5
+  - White Bag - 1Kg - R$ 59.99
+  - Black edition - 250g - R$ 32.00
+  - White bag - 250g - R$ 29.99
+  - Kraft edition - 250g - R$ 25.00
+  - Drip Coffee Box Kraft - R$ 25.00
+
+### GET /api/produtos/?ordering=-quantidade&page_size=3
+HTTP 200
+page=1 page_size=3 total_pages=14 itens_na_pagina=3
+  - Pure Black Double Shot - 36ml - R$ 7.99
+  - Americano - 160ml - R$ 10.99
+  - Cappuccino - 230ml - R$ 10.00
+
+### GET /api/produtos/?search=cold&ordering=-preco&page=1&page_size=5
+HTTP 200
+page=1 page_size=5 total_pages=1 itens_na_pagina=2
+  - Cold Drip + Milk - (400 ml) - R$ 6.00
+  - Cold Drip - R$ 4.00
+
+
+## Filtros
+
+### GET /api/produtos/?preco_min=5&preco_max=8&page_size=50
+HTTP 200
+page=1 page_size=50 total_pages=1 itens_na_pagina=11
+  - Cold Drip + Milk - (400 ml) - R$ 6.00
+  - Fritz Limo - 400ml - R$ 5.00
+  - Muffin Tradicional - R$ 6.50
+  - Pure Black (Double Shot) - R$ 7.00
+  - Pure Black Double Shot - 36ml - R$ 7.99
+  - Pão de Queijo - R$ 5.00
+  - Suco Greenpeople Verde - R$ 5.00
+  - Suco Greenpeople de Abacaxi e Hortelã - R$ 5.00
+  - Suco Greenpeople de Laranja - R$ 5.00
+  - Água com Gás - R$ 5.00
+  - Água sem Gás - R$ 5.00
+
+### GET /api/produtos/?categorias=1&page_size=50
+HTTP 200
+page=1 page_size=50 total_pages=1 itens_na_pagina=11
+  - Chai Iced Latte - R$ 19.00
+  - Cold Drip - R$ 4.00
+  - Cold Drip + Milk - (400 ml) - R$ 6.00
+  - Fritz Kola - R$ 15.00
+  - Fritz Limo - 400ml - R$ 5.00
+  - Iced Chocolate - R$ 17.00
+  - Iced Coconut - R$ 16.00
+  - Suco Greenpeople Verde - R$ 5.00
+  - Suco Greenpeople de Abacaxi e Hortelã - R$ 5.00
+  - Suco Greenpeople de Laranja - R$ 5.00
+  - Tonka Iced Latte - 400ml - R$ 15.00
+
+### GET /api/produtos/?ingredientes=5&page_size=4
+HTTP 200
+page=1 page_size=4 total_pages=5 itens_na_pagina=4
+  - Americano - 160ml - R$ 10.99
+  - Black edition - 250g - R$ 32.00
+  - Cappuccino - 230ml - R$ 10.00
+  - Cold Drip + Milk - (400 ml) - R$ 6.00
+
+### GET /api/categorias/?search=ca
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=2
+  - Café
+  - Pó de Café
+
+### GET /api/ingredientes/?status=3
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=1
+  - Leite (3)
+
+### GET /api/ingredientes/?search=leite&ordering=-descricao
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=1
+  - Leite (3)
+
+
+## Compras (usuario autenticado)
+
+### GET /api/compras/
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=3
+  - compra 3 - Carrinho - 2026-12-01
+  - compra 2 - Carrinho - 2026-12-01
+  - compra 1 - Realizado - 2026-12-01
+
+### GET /api/compras/?status=2
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=1
+  - compra 1 - Realizado - 2026-12-01
+
+### GET /api/compras/?status=1&ordering=id
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=2
+  - compra 2 - Carrinho - 2026-12-01
+  - compra 3 - Carrinho - 2026-12-01
+
+### GET /api/compras/?data_inicio=2999-01-01
+HTTP 200
+page=1 page_size=10 total_pages=1 itens_na_pagina=0
+
+### GET /api/compras/?data_inicio=2020-01-01&data_fim=2999-01-01&page_size=2
+HTTP 200
+page=1 page_size=2 total_pages=2 itens_na_pagina=2
+  - compra 3 - Carrinho - 2026-12-01
+  - compra 2 - Carrinho - 2026-12-01
