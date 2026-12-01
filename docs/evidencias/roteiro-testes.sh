@@ -59,26 +59,26 @@ if [ "$VERSAO" != "antes" ]; then
 fi
 
 # --- Categorias ---
-req POST "/api/${P_CATEGORIAS}/" '{"descricao":"Cafés Teste"}'
+req POST "/api/${P_CATEGORIAS}/" '{"descricao":"Cafes Teste"}'
 CAT_ID=$(pega_id "$CORPO")
 req GET  "/api/${P_CATEGORIAS}/"
 req GET  "/api/${P_CATEGORIAS}/${CAT_ID}/"
-req PUT  "/api/${P_CATEGORIAS}/${CAT_ID}/" '{"descricao":"Cafés Teste (editado)"}'
+req PUT  "/api/${P_CATEGORIAS}/${CAT_ID}/" '{"descricao":"Cafes Teste (editado)"}'
 
 # --- Ingredientes ---
-req POST "/api/${P_INGREDIENTES}/" '{"descricao":"Grão Teste","status":1}'
+req POST "/api/${P_INGREDIENTES}/" '{"descricao":"Grao Teste","status":1}'
 ING_ID=$(pega_id "$CORPO")
 req GET  "/api/${P_INGREDIENTES}/"
 req GET  "/api/${P_INGREDIENTES}/${ING_ID}/"
-req PUT  "/api/${P_INGREDIENTES}/${ING_ID}/" '{"descricao":"Grão Teste (editado)","status":2}'
+req PUT  "/api/${P_INGREDIENTES}/${ING_ID}/" '{"descricao":"Grao Teste (editado)","status":2}'
 
 # --- Produtos ---
 if [ "$VERSAO" = "antes" ]; then CAMPO_CAT="categoria"; else CAMPO_CAT="categorias"; fi
-req POST "/api/${P_PRODUTOS}/" "{\"nome\":\"Café Teste\",\"descricao\":\"Café para teste\",\"preco\":\"12.50\",\"quantidade\":10,\"${CAMPO_CAT}\":[${CAT_ID}],\"ingredientes\":[${ING_ID}]}"
+req POST "/api/${P_PRODUTOS}/" "{\"nome\":\"Cafe Teste\",\"descricao\":\"Cafe para teste\",\"preco\":\"12.50\",\"quantidade\":10,\"${CAMPO_CAT}\":[${CAT_ID}],\"ingredientes\":[${ING_ID}]}"
 PROD_ID=$(pega_id "$CORPO")
 req GET  "/api/${P_PRODUTOS}/"
 req GET  "/api/${P_PRODUTOS}/${PROD_ID}/"
-req PUT  "/api/${P_PRODUTOS}/${PROD_ID}/" "{\"nome\":\"Café Teste\",\"descricao\":\"Editado\",\"preco\":\"13.00\",\"quantidade\":10,\"${CAMPO_CAT}\":[${CAT_ID}],\"ingredientes\":[${ING_ID}]}"
+req PUT  "/api/${P_PRODUTOS}/${PROD_ID}/" "{\"nome\":\"Cafe Teste\",\"descricao\":\"Editado\",\"preco\":\"13.00\",\"quantidade\":10,\"${CAMPO_CAT}\":[${CAT_ID}],\"ingredientes\":[${ING_ID}]}"
 
 # --- Consultas: busca, ordenação e paginação ---
 req GET "/api/${P_PRODUTOS}/?search=cafe"

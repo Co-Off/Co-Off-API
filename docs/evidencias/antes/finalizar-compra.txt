@@ -1,0 +1,23 @@
+# Compras criadas direto no banco (o POST /api/compras/ da versao antiga retorna 500).
+# produto 3 com estoque 5 | compra 3: 2 un. (suficiente) | compra 4: 99 un. (insuficiente)
+
+### GET /api/produto/3/
+HTTP 200
+{"id":3,"imagemDoProduto":null,"nome":"Cafe Teste","descricao":"x","preco":"10.00","quantidade":5,"categoria":[],"ingredientes":[]}
+
+### POST /api/compras/4/finalizar/
+HTTP 500
+<title>AttributeError exception_value">&#x27;Produto&#x27; object has no attribute &#x27;titulo&#x27;
+
+
+### GET /api/produto/3/
+HTTP 200
+{"id":3,"imagemDoProduto":null,"nome":"Cafe Teste","descricao":"x","preco":"10.00","quantidade":5,"categoria":[],"ingredientes":[]}
+
+### POST /api/compras/3/finalizar/
+HTTP 200
+{"status":"Compra finalizada"}
+
+### GET /api/produto/3/
+HTTP 200
+{"id":3,"imagemDoProduto":null,"nome":"Cafe Teste","descricao":"x","preco":"10.00","quantidade":3,"categoria":[],"ingredientes":[]}
